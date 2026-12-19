@@ -1,0 +1,2909 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#041E1D" />
+  <meta name="description" content="Берега Здоровья — стоматологическая клиника в Хабаровске (ул. Нагишкина, 2а). Имплантация, протезирование, лечение зубов, хирургия и профессиональная гигиена." />
+  <title>Берега Здоровья — стоматологическая клиника в Хабаровске</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D8580'/%3E%3Cg transform='translate(8,4) scale(0.62)' fill='%23FFFFFF'%3E%3Cpath d='M35 8 C24 8 20 18 20 28 C20 38 26 44 35 48 L35 8 Z M41 8 C52 8 56 18 56 28 C56 38 50 44 41 48 L41 8 Z M4 41 C4 30 14 26 24 26 C33 26 36 32 40 41 L4 41 Z M4 47 C4 58 14 62 24 62 C33 62 36 56 40 47 L4 47 Z M72 41 C72 30 62 26 52 26 C43 26 40 32 36 41 L72 41 Z M72 47 C72 58 62 62 52 62 C43 62 40 56 36 47 L72 47 Z M35 50 C26 54 20 60 20 70 C20 78 24 84 30 86 L30 94 L35 94 Z M41 50 L41 94 L46 94 L46 86 C52 84 56 78 56 70 C56 60 50 54 41 50 Z'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS (шрифты Manrope подключаются строго локально без Google Fonts) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        screens: {
+          xs: '500px',
+          sm: '560px',
+          md: '650px',
+          tablet: '701px',
+          lg: '901px',
+          desktop: '1101px',
+          wide: '1600px',
+        },
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'system-ui', '-apple-system', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            brand: '#0D8580',
+            'brand-light': '#3DA6A0',
+            ink: '#010101',
+            paper: '#FFFFFF',
+            muted: '#626262',
+            line: '#E2E2E2',
+            'accent-ink': '#0A6B66',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Локальные шрифты Manrope без обращений к fonts.googleapis.com */
+    @font-face {
+      font-family: 'Manrope';
+      src: url('./public/fonts/Manrope-Regular.ttf') format('truetype'),
+           url('./public/fonts/manrope-400.ttf') format('truetype'),
+           url('./fonts/Manrope-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Manrope';
+      src: url('./public/fonts/Manrope-Medium.ttf') format('truetype'),
+           url('./public/fonts/manrope-500.ttf') format('truetype'),
+           url('./fonts/Manrope-Medium.ttf') format('truetype');
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Manrope';
+      src: url('./public/fonts/Manrope-ExtraBold.ttf') format('truetype'),
+           url('./public/fonts/manrope-800.ttf') format('truetype'),
+           url('./fonts/Manrope-ExtraBold.ttf') format('truetype');
+      font-weight: 800;
+      font-display: swap;
+    }
+
+    :root {
+      --brand: #0D8580;
+      --brand-light: #3DA6A0;
+      --ink: #010101;
+      --paper: #FFFFFF;
+      --muted: #626262;
+      --line: #E2E2E2;
+      --accent-ink: #0A6B66;
+      --form-bg: #DCEFED;
+      --admin-bg: #F6F7F8;
+      --ease-emal: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Переменные колеса услуг */
+      --wheel-size: 480px;
+      --wheel-edge: 100px;
+      --list-left: 112px;
+    }
+
+    @media (min-width: 701px) {
+      :root {
+        --wheel-size: 620px;
+        --wheel-edge: 120px;
+        --list-left: 140px;
+      }
+    }
+    @media (min-width: 901px) {
+      :root {
+        --wheel-edge: 200px;
+        --list-left: 212px;
+      }
+    }
+    @media (min-width: 1101px) {
+      :root {
+        --wheel-edge: 280px;
+        --list-left: 300px;
+      }
+    }
+    @media (min-width: 1600px) {
+      :root {
+        --wheel-edge: 360px;
+        --list-left: 380px;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 16px;
+    }
+    @media (min-width: 701px) {
+      html {
+        scroll-padding-top: 24px;
+      }
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: Manrope, system-ui, -apple-system, Arial, sans-serif;
+      font-weight: 400;
+      font-synthesis: none;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:disabled {
+      cursor: default;
+    }
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent-ink);
+      outline-offset: 6px;
+    }
+
+    ::selection {
+      background-color: var(--brand);
+      color: #ffffff;
+    }
+
+    /* Фирменный изумрудно-бирюзовый градиент Hero */
+    .hero-gradient {
+      background: linear-gradient(
+        180deg,
+        #020D0C 0%,
+        #041E1D 14%,
+        #073B39 30%,
+        #0A5E5A 48%,
+        #0D8580 64%,
+        #3DA6A0 78%,
+        #9AD6D2 89%,
+        #E6F5F4 95%,
+        #FFFFFF 100%
+      );
+    }
+
+    @keyframes float-a {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+    @keyframes float-b {
+      0%, 100% { transform: translateY(-8px) rotate(2deg); }
+      50% { transform: translateY(8px) rotate(-2deg); }
+    }
+    @keyframes service-float {
+      0%, 100% { transform: translateY(4px) rotate(-0.6deg); }
+      50% { transform: translateY(-8px) rotate(0.6deg); }
+    }
+    @keyframes detail-enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim-float-a { animation: float-a 7s ease-in-out infinite; }
+    .anim-float-b { animation: float-b 8s ease-in-out infinite; }
+    .anim-service-float { animation: service-float 8s ease-in-out infinite; }
+    .anim-detail-enter { animation: detail-enter 0.45s var(--ease-emal) forwards; }
+
+    .hero-arcs-mask {
+      -webkit-mask-image: linear-gradient(180deg, transparent 5%, #000 24%, #000 78%, transparent 98%);
+      mask-image: linear-gradient(180deg, transparent 5%, #000 24%, #000 78%, transparent 98%);
+    }
+
+    .wheel-dial-rot {
+      transition: transform 800ms var(--ease-emal);
+    }
+    .wheel-option-item {
+      transition: transform 700ms var(--ease-emal), opacity 500ms var(--ease-emal), color 300ms ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media (min-width: 1600px) {
+      .services-wide-pad {
+        padding-left: max(48px, calc((100vw - 1504px) / 2));
+        padding-right: max(48px, calc((100vw - 1504px) / 2));
+      }
+    }
+
+    dialog::backdrop {
+      background: rgba(1, 1, 1, 0.35);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .anim-float-a,
+      .anim-float-b,
+      .anim-service-float,
+      .anim-detail-enter {
+        animation: none !important;
+      }
+      #top {
+        height: 100svh !important;
+      }
+      #hero-progress-line {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink antialiased">
+
+  <!-- ====================================================================== -->
+  <!-- PUBLIC SITE CONTAINER                                                  -->
+  <!-- ====================================================================== -->
+  <div id="public-app">
+    <a href="#services" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:text-xs">
+      Перейти к услугам
+    </a>
+
+    <!-- HEADER -->
+    <header class="absolute top-0 left-0 right-0 z-10 h-[80px] tablet:h-[100px] px-6 tablet:px-8 desktop:px-12 flex items-center justify-between text-paper">
+      <a href="#top" aria-label="Берега Здоровья — на главную" class="inline-flex items-center hover:opacity-90 transition-opacity shrink-0">
+        <svg viewBox="0 0 436 124" class="h-[34px] xs:h-[40px] tablet:h-[46px] w-auto block" role="img" aria-label="Берега Здоровья">
+          <g fill="#FFFFFF">
+            <path d="M35 8 C24 8 20 18 20 28 C20 38 26 44 35 48 C35 38 35 18 35 8 Z M30 16 C30 22 30 34 30 39 C26 36 25 32 25 27 C25 22 27 18 30 16 Z"/>
+            <path d="M41 8 C52 8 56 18 56 28 C56 38 50 44 41 48 C41 38 41 18 41 8 Z M46 16 C49 18 51 22 51 27 C51 32 50 36 46 39 C46 34 46 22 46 16 Z"/>
+            <path d="M2 41 C2 30 12 26 22 26 C31 26 36 32 40 41 C30 41 12 41 2 41 Z M9 36 C15 36 27 36 32 36 C29 32 25 31 20 31 C15 31 11 33 9 36 Z"/>
+            <path d="M2 47 C2 58 12 62 22 62 C31 62 36 56 40 47 C30 47 12 47 2 47 Z M9 52 C11 55 15 57 20 57 C25 57 29 56 32 52 C27 52 15 52 9 52 Z"/>
+            <path d="M74 41 C74 30 64 26 54 26 C45 26 40 32 36 41 C46 41 64 41 74 41 Z M67 36 C65 33 61 31 56 31 C51 31 47 32 44 36 C49 36 61 36 67 36 Z"/>
+            <path d="M74 47 C74 58 64 62 54 62 C45 62 40 56 36 47 C46 47 64 47 74 47 Z M67 52 C61 52 49 52 44 52 C47 56 51 57 56 57 C61 57 65 55 67 52 Z"/>
+            <path d="M35 50 C26 54 20 60 20 70 C20 77 24 83 30 85 L30 92 L8 92 L8 97 L35 97 L35 50 Z M30 58 L30 79 C27 77 25 74 25 69 C25 64 26 60 30 58 Z"/>
+            <path d="M41 50 L41 97 L57 97 C64 97 68 100 73 106 C79 113 85 116 95 116 L432 116 L432 111 L95 111 C87 111 82 108 77 102 C71 95 66 92 57 92 L46 92 L46 85 C52 83 56 77 56 70 C56 60 50 54 41 50 Z M46 58 C50 60 51 64 51 69 C51 74 49 77 46 79 L46 58 Z"/>
+          </g>
+          <g fill="#5CD1C9">
+            <path d="M12 16 C18 16 22 20 22 26 C16 26 12 22 12 16 Z"/>
+            <path d="M64 16 C64 22 60 26 54 26 C54 20 58 16 64 16 Z"/>
+            <path d="M12 72 C12 66 16 62 22 62 C22 68 18 72 12 72 Z"/>
+            <path d="M64 72 C58 72 54 68 54 62 C60 62 64 66 64 72 Z"/>
+            <path d="M8 103 L54 103 C61 103 65 106 70 112 C76 119 82 122 92 122 L432 122 L432 117 L92 117 C84 117 79 114 74 108 C68 101 63 98 54 98 L8 98 Z"/>
+          </g>
+          <text x="88" y="96" fill="#FFFFFF" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="29" letter-spacing="0.4">БЕРЕГА ЗДОРОВЬЯ</text>
+        </svg>
+      </a>
+
+      <nav aria-label="Основная навигация" class="hidden lg:flex items-center gap-6 desktop:gap-8 text-[12px]">
+        <a href="#services" class="text-paper/75 hover:text-paper transition-colors">Услуги</a>
+        <a href="#about" class="text-paper/75 hover:text-paper transition-colors">О нас</a>
+        <a href="#doctors" class="text-paper/75 hover:text-paper transition-colors">Врачи</a>
+        <a href="#contacts" class="text-paper/75 hover:text-paper transition-colors">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-5 desktop:gap-7">
+        <a href="tel:+74212950595" class="hidden tablet:inline-block text-[12px] text-paper/80 hover:text-paper tabular-nums transition-colors">
+          +7 (4212) 95-05-95
+        </a>
+        <a href="#appointment" class="inline-flex items-center gap-2 text-[12px] text-paper border-b border-paper/40 hover:border-paper pb-1.5 transition-colors whitespace-nowrap">
+          <span>Записаться</span>
+          <svg class="w-[16px] h-[16px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M13 5H19V11"/><path d="M19 5L5 19"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================================================================== -->
+      <!-- SECTION 1: HERO (#top)                                             -->
+      <!-- ================================================================== -->
+      <section id="top" class="relative h-[200svh] tablet:h-[220svh]">
+        <div class="sticky top-0 h-[100svh] min-h-[560px] tablet:min-h-[640px] w-full overflow-hidden isolate hero-gradient">
+          <!-- Optical Reflection Arcs SVG -->
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full pointer-events-none opacity-65 tablet:opacity-100 hero-arcs-mask z-[1]" aria-hidden="true">
+            <defs>
+              <linearGradient id="arc-g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+                <stop offset="50%" stop-color="#7be0d9" stop-opacity="0.1" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="arc-g2" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#a5ece7" stop-opacity="0.24" />
+                <stop offset="60%" stop-color="#0d8580" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M -120 340 C 260 40, 820 40, 1560 460" fill="none" stroke="url(#arc-g1)" stroke-width="110" />
+            <path d="M -80 540 C 340 240, 960 220, 1540 580" fill="none" stroke="url(#arc-g2)" stroke-width="2" opacity="0.45" />
+            <path d="M -100 680 C 420 820, 980 420, 1560 120" fill="none" stroke="url(#arc-g2)" stroke-width="96" opacity="0.6" />
+            <path d="M 140 920 C 520 480, 960 200, 1500 220" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5" />
+            <path d="M -60 260 C 480 -40, 1020 120, 1520 620" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5" />
+          </svg>
+
+          <!-- 4 Floating PNG Dental Instruments -->
+          <div id="hero-inst-0" class="absolute left-[7%] top-[38%] w-[52vw] tablet:left-[9%] tablet:top-[42%] tablet:w-[30vw] max-w-[460px] z-[2] pointer-events-none -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+            <div class="anim-float-a" style="animation-delay: -2s;">
+              <img src="./public/images/instruments/spatula.png" alt="" fetchpriority="high" onerror="handleImgError(this, 'instrument')" class="w-full h-auto pointer-events-none select-none" style="filter: drop-shadow(8px 20px 14px #00000024);" />
+            </div>
+          </div>
+
+          <div id="hero-inst-1" class="absolute left-[94%] top-[36%] w-[52vw] tablet:left-[91%] tablet:top-[36%] tablet:w-[28vw] max-w-[440px] z-[2] pointer-events-none -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+            <div class="anim-float-b">
+              <img src="./public/images/instruments/tweezers.png" alt="" fetchpriority="high" onerror="handleImgError(this, 'instrument')" class="w-full h-auto pointer-events-none select-none" style="filter: drop-shadow(8px 20px 14px #00000024);" />
+            </div>
+          </div>
+
+          <div id="hero-inst-2" class="absolute left-[32%] top-[27%] w-[22vw] tablet:left-[34%] tablet:top-[28%] tablet:w-[13vw] max-w-[190px] z-[2] pointer-events-none -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+            <div class="anim-float-b" style="animation-delay: -3s;">
+              <img src="./public/images/instruments/clamp.png" alt="" fetchpriority="high" onerror="handleImgError(this, 'instrument')" class="w-full h-auto pointer-events-none select-none" style="filter: drop-shadow(8px 20px 14px #00000024);" />
+            </div>
+          </div>
+
+          <div id="hero-inst-3" class="absolute left-[79%] top-[67%] w-[44vw] tablet:left-[77%] tablet:top-[69%] tablet:w-[24vw] max-w-[350px] z-[2] pointer-events-none -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+            <div class="anim-float-a" style="animation-delay: -4s;">
+              <img src="./public/images/instruments/impression-tray.png" alt="" fetchpriority="high" onerror="handleImgError(this, 'instrument')" class="w-full h-auto pointer-events-none select-none" style="filter: drop-shadow(8px 20px 14px #00000024);" />
+            </div>
+          </div>
+
+          <!-- Giant Display Title -->
+          <div id="hero-title-wrap" class="absolute left-[6%] right-[6%] top-1/2 z-[3] text-center pointer-events-none select-none" style="transform: translateY(-50%) scale(1);">
+            <h1 class="font-extrabold text-paper leading-[0.92] tracking-[-0.065em] text-[clamp(38px,10.5vw,164px)] m-0 uppercase">
+              БЕРЕГА ЗДОРОВЬЯ
+            </h1>
+          </div>
+
+          <!-- Scroll Reveal Slogan Block -->
+          <div id="hero-slogan-wrap" class="absolute top-[47%] tablet:top-[48%] left-[5%] w-[90%] tablet:left-[12%] tablet:w-[76%] z-[4] text-center flex flex-col items-center" style="opacity: 0; visibility: hidden; transform: translateY(40px);">
+            <p class="font-medium text-paper text-[clamp(26px,5.2vw,66px)] leading-[1.12] tracking-[-0.045em]">
+              Уверенность в результате<br />
+              с <span class="relative inline-block">первого приёма<span class="block absolute left-0 right-0 -bottom-1.5 h-[3px] bg-white" style="transform: rotate(-2deg);"></span></span>
+            </p>
+            <div class="mt-7 tablet:mt-9 flex flex-col sm:flex-row items-center gap-5 tablet:gap-6">
+              <p class="text-center sm:text-left text-[12px] tablet:text-[13px] leading-[1.6] text-paper/90 max-w-[340px]">
+                Первичный приём <strong class="font-semibold text-white">БЕСПЛАТНО</strong> при проведении процедуры в этот же день · 30–60 минут
+              </p>
+              <a href="#services" aria-label="Перейти к услугам" class="w-12 h-12 tablet:w-14 tablet:h-14 rounded-full bg-paper text-ink flex items-center justify-center hover:scale-105 transition-transform shadow-sm shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m7 7 10 10"/><path d="M17 7v10H7"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Bottom Bar -->
+          <div class="absolute bottom-6 tablet:bottom-8 desktop:bottom-10 left-0 right-0 z-[5] px-6 tablet:px-8 desktop:px-12 flex items-end justify-between">
+            <a href="#services" class="inline-flex items-center gap-3.5 text-ink group">
+              <span class="w-[40px] h-[48px] rounded-full border border-ink/25 flex items-center justify-center group-hover:border-ink transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+                </svg>
+              </span>
+              <span id="hero-scroll-hint" class="text-[11px] tablet:text-[12px] font-medium text-ink">Листайте. Улыбайтесь.</span>
+            </a>
+
+            <div class="text-right text-[10px] tablet:text-[12px] leading-[1.5] text-ink/85">
+              Хабаровск<br />
+              ул. Нагишкина, 2а
+            </div>
+          </div>
+
+          <!-- Bottom 2px Brand Progress Bar -->
+          <div id="hero-progress-line" class="absolute bottom-0 left-0 right-0 h-[2px] bg-brand origin-left z-[6]" style="transform: scaleX(0);"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 2: SERVICES CATALOG (#services)                            -->
+      <!-- ================================================================== -->
+      <section id="services" class="bg-paper border-t border-line pt-6 tablet:pt-8 desktop:pt-12 services-wide-pad">
+        <div class="px-6 tablet:px-8 desktop:px-12 wide:px-0">
+          <div class="flex items-center justify-between text-[11px] tablet:text-[12px] text-muted">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="text-brand font-medium text-[14px] leading-none">+</span>
+              <span>Забота в деталях</span>
+            </span>
+            <span>02 / Услуги</span>
+          </div>
+
+          <div class="mt-8 tablet:mt-10 flex flex-col tablet:flex-row tablet:items-end justify-between gap-6">
+            <h2 class="text-[52px] tablet:text-[clamp(48px,6vw,88px)] font-medium leading-[1.05] tracking-[-0.055em]">
+              Всё для вашей<br />
+              <span class="text-muted">улыбки</span><span class="text-brand">.</span>
+            </h2>
+            <p class="text-[12px] tablet:text-[14px] leading-[1.75] text-ink max-w-[340px]">
+              Оказываем полный спектр стоматологической помощи. Понятный план и стоимость — до начала лечения.
+            </p>
+          </div>
+
+          <!-- 6 Category Tabs -->
+          <div id="service-tabs" role="tablist" aria-label="Категории услуг" class="mt-8 tablet:mt-10 flex tablet:flex-wrap gap-2 overflow-x-auto no-scrollbar pb-1">
+            <!-- Заполняется из JS -->
+          </div>
+        </div>
+
+        <!-- Two-column Wheel + Service Card -->
+        <div id="service-tabpanel" role="tabpanel" class="mt-8 border-t border-line grid grid-cols-1 tablet:grid-cols-[46%_54%] desktop:grid-cols-2 tablet:min-h-[640px]">
+          <!-- LEFT: Interactive Circular Service Wheel -->
+          <div id="wheel-region" role="region" aria-label="Выбор услуги" tabindex="0" class="relative min-h-[340px] tablet:min-h-[640px] overflow-hidden select-none touch-pan-x outline-none focus-visible:outline-2 focus-visible:outline-accent-ink">
+            <!-- Rotating Dial Circle -->
+            <div aria-hidden="true" class="absolute top-[45%] tablet:top-1/2 -translate-y-1/2 rounded-full border border-[#CCCCCC] pointer-events-none" style="width: var(--wheel-size); height: var(--wheel-size); left: calc(var(--wheel-edge) - var(--wheel-size));">
+              <div class="absolute inset-[28px] rounded-full border border-[#DCDCDC]"></div>
+              <div id="wheel-ticks-dial" class="absolute inset-0 wheel-dial-rot">
+                <!-- 72 деления генерируются из JS -->
+              </div>
+            </div>
+
+            <!-- Brand Indicator Dot -->
+            <div aria-hidden="true" class="absolute top-[45%] tablet:top-1/2 -translate-y-1/2 -translate-x-1/2 w-[10px] h-[10px] rounded-full bg-brand z-[3] pointer-events-none" style="left: var(--wheel-edge); box-shadow: 0 0 0 8px #FFFFFF;"></div>
+
+            <!-- Service Option List -->
+            <div id="wheel-listbox" role="listbox" aria-label="Услуги выбранной категории" class="absolute top-[45%] tablet:top-1/2 right-4 z-[2]" style="left: var(--list-left);">
+              <!-- Заполняется из JS -->
+            </div>
+
+            <!-- Bottom Wheel Controls -->
+            <div class="absolute bottom-5 left-6 right-6 tablet:left-8 tablet:right-8 z-[4] flex flex-row-reverse tablet:flex-col items-center justify-between tablet:items-start gap-3">
+              <div class="flex items-center gap-3 tablet:ml-[calc(var(--list-left)-32px)]">
+                <button id="wheel-prev" type="button" aria-label="Предыдущая услуга" class="w-10 h-10 tablet:w-9 tablet:h-9 rounded-full border border-line flex items-center justify-center text-ink hover:border-ink disabled:opacity-35 disabled:hover:border-line transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+                </button>
+                <span id="wheel-counter" class="text-[12px] font-medium tabular-nums text-ink min-w-[44px] text-center">01 / 02</span>
+                <button id="wheel-next" type="button" aria-label="Следующая услуга" class="w-10 h-10 tablet:w-9 tablet:h-9 rounded-full border border-line flex items-center justify-center text-ink hover:border-ink disabled:opacity-35 disabled:hover:border-line transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+              </div>
+              <p id="wheel-hint" class="text-[11px] text-muted tablet:ml-[calc(var(--list-left)-32px)] max-w-[160px] tablet:max-w-none leading-[1.4]">
+                Прокрутите, чтобы выбрать услугу
+              </p>
+            </div>
+          </div>
+
+          <!-- RIGHT: Service Detail Card -->
+          <div class="border-t tablet:border-t-0 tablet:border-l border-line flex flex-col justify-between p-6 tablet:p-8 desktop:pl-12 desktop:pr-16 min-h-[540px]" aria-live="polite" aria-atomic="true">
+            <div id="service-detail-card" class="flex flex-col flex-1 justify-between">
+              <!-- Заполняется из JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Catalog Footer Bar -->
+        <div class="border-t border-line px-6 tablet:px-8 desktop:px-12 wide:px-0 py-5 flex flex-col tablet:flex-row tablet:items-center justify-between gap-2 text-[11px] tablet:text-[12px]">
+          <span class="text-ink">* Первичный приём бесплатно при проведении процедуры в этот же день</span>
+          <span class="text-muted tablet:text-right">
+            Точная стоимость лечения фиксируется в плане после очной диагностики.
+          </span>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 3: ABOUT (#about, pure black)                              -->
+      <!-- ================================================================== -->
+      <section id="about" class="bg-ink text-paper px-6 tablet:px-8 desktop:px-12 py-16 tablet:py-24">
+        <div class="max-w-[1440px] mx-auto">
+          <div class="flex items-center justify-between text-[11px] tablet:text-[12px] text-paper/60">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="text-brand font-medium text-[14px] leading-none">+</span>
+              <span>О клинике</span>
+            </span>
+            <span>03 / Берега Здоровья</span>
+          </div>
+
+          <div class="mt-12 tablet:mt-16 grid grid-cols-1 tablet:grid-cols-[1.1fr_1fr] gap-12 tablet:gap-16 desktop:gap-28 items-start">
+            <div>
+              <h2 class="text-[46px] tablet:text-[clamp(48px,5.6vw,82px)] font-medium leading-[1.05] tracking-[-0.05em]">
+                Здоровая улыбка<br />
+                <span class="text-brand">начинается с точности.</span>
+              </h2>
+              <p class="mt-8 text-[16px] tablet:text-[18px] leading-[1.6] text-paper/70 max-w-[440px]">
+                Не лечим «на всякий случай» и не навязываем лишние услуги.
+              </p>
+              <a href="#doctors" class="mt-10 inline-flex items-center gap-6 text-[13px] text-paper border-b border-paper/35 hover:border-paper pb-2 transition-colors">
+                <span>Познакомиться с командой</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m7 7 10 10"/><path d="M17 7v10H7"/>
+                </svg>
+              </a>
+            </div>
+
+            <div>
+              <p class="text-[18px] tablet:text-[22px] leading-[1.65] text-paper font-normal">
+                Каждый план лечения строится на реальных показаниях, цифровой диагностике и понятных этапах — без догадок и лишних процедур.
+              </p>
+
+              <div class="mt-10 border-t border-paper/15 divide-y divide-paper/15">
+                <div class="py-5 grid grid-cols-[36px_1fr] gap-4 items-start">
+                  <span class="text-[11px] text-paper/45 pt-1 tabular-nums">01</span>
+                  <div>
+                    <h3 class="text-[15px] font-medium text-paper">Комплексная диагностика</h3>
+                    <p class="mt-1.5 text-[12px] tablet:text-[13px] leading-[1.7] text-paper/60">
+                      Оцениваем состояние зубов, дёсен и прикуса целиком, чтобы видеть реальную причину, а не только симптом.
+                    </p>
+                  </div>
+                </div>
+                <div class="py-5 grid grid-cols-[36px_1fr] gap-4 items-start">
+                  <span class="text-[11px] text-paper/45 pt-1 tabular-nums">02</span>
+                  <div>
+                    <h3 class="text-[15px] font-medium text-paper">Чёткий план лечения</h3>
+                    <p class="mt-1.5 text-[12px] tablet:text-[13px] leading-[1.7] text-paper/60">
+                      Обсуждаем варианты, последовательность шагов и итоговую стоимость до начала процедур.
+                    </p>
+                  </div>
+                </div>
+                <div class="py-5 grid grid-cols-[36px_1fr] gap-4 items-start">
+                  <span class="text-[11px] text-paper/45 pt-1 tabular-nums">03</span>
+                  <div>
+                    <h3 class="text-[15px] font-medium text-paper">Понятные сроки</h3>
+                    <p class="mt-1.5 text-[12px] tablet:text-[13px] leading-[1.7] text-paper/60">
+                      Заранее планируем количество визитов и уважаем ваше время на каждом этапе.
+                    </p>
+                  </div>
+                </div>
+                <div class="py-5 grid grid-cols-[36px_1fr] gap-4 items-start border-b border-paper/15">
+                  <span class="text-[11px] text-paper/45 pt-1 tabular-nums">04</span>
+                  <div>
+                    <h3 class="text-[15px] font-medium text-paper">Сопровождение</h3>
+                    <p class="mt-1.5 text-[12px] tablet:text-[13px] leading-[1.7] text-paper/60">
+                      Остаёмся на связи после лечения и помогаем сохранить результат на долгие годы.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-stat bar -->
+          <div class="mt-16 pt-10 border-t border-paper/15 grid grid-cols-2 desktop:grid-cols-4 gap-8">
+            <div>
+              <div class="text-[34px] tablet:text-[42px] font-medium tracking-[-0.04em] text-paper tabular-nums">2 537<span class="text-brand">+</span></div>
+              <p class="mt-1 text-[12px] text-paper/55">установленных имплантов</p>
+            </div>
+            <div>
+              <div class="text-[34px] tablet:text-[42px] font-medium tracking-[-0.04em] text-paper tabular-nums">10 284<span class="text-brand">+</span></div>
+              <p class="mt-1 text-[12px] text-paper/55">спасённых зубов</p>
+            </div>
+            <div>
+              <div class="text-[34px] tablet:text-[42px] font-medium tracking-[-0.04em] text-paper tabular-nums">372<span class="text-brand">+</span></div>
+              <p class="mt-1 text-[12px] text-paper/55">красивых улыбок</p>
+            </div>
+            <div>
+              <div class="text-[34px] tablet:text-[42px] font-medium tracking-[-0.04em] text-paper tabular-nums">5.0</div>
+              <p class="mt-1 text-[12px] text-paper/55">независимый рейтинг</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 4: CERTIFICATES & LICENSE (#certificates)                  -->
+      <!-- ================================================================== -->
+      <section id="certificates" class="bg-paper border-b border-line px-6 tablet:px-8 desktop:px-12 py-16 tablet:py-24">
+        <div class="flex items-center justify-between text-[11px] tablet:text-[12px] text-muted">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="text-brand font-medium text-[14px] leading-none">+</span>
+            <span>Документы и лицензия</span>
+          </span>
+          <span>04 / Берега Здоровья</span>
+        </div>
+
+        <div class="mt-10 flex flex-col tablet:flex-row tablet:items-end justify-between gap-6">
+          <h2 class="text-[42px] tablet:text-[clamp(42px,4.5vw,64px)] font-medium leading-[1.08] tracking-[-0.05em]">
+            За заботой —<br />
+            <span class="text-muted">подтверждённый опыт</span>
+          </h2>
+          <p class="text-[12px] leading-[1.7] text-muted max-w-[280px]">
+            Клиника работает официально на основании лицензии Росздравнадзора и действующих сертификатов врачей.
+          </p>
+        </div>
+
+        <div class="mt-12 tablet:mt-16 max-w-[1200px] mx-auto grid grid-cols-1 tablet:grid-cols-3 gap-10 tablet:gap-8">
+          <div class="flex flex-col items-center tablet:items-start">
+            <div class="w-full max-w-[320px] max-h-[400px] aspect-[3/4] bg-white border border-line/80 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.025)] tablet:-rotate-2 flex">
+              <div class="w-full h-full border border-line/60 p-4 flex flex-col justify-between">
+                <span class="text-[10px] text-muted">Берега / 01</span>
+                <div class="flex flex-col items-center text-center px-2">
+                  <svg class="w-10 h-10 text-brand/70 mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M5 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M7 16.5 8 22l-3-1-3 1 1-5.5"/>
+                  </svg>
+                  <p class="text-[15px] leading-[1.35] text-ink font-medium">Медицинская лицензия</p>
+                  <p class="mt-2 text-[11px] leading-[1.5] text-muted tabular-nums">
+                    № Л041-01189-27/01567624<br />от 28.11.2024
+                  </p>
+                </div>
+                <span class="text-[10px] text-muted/80 text-center">Росздравнадзор · ООО «ДЕНТИКА»</span>
+              </div>
+            </div>
+            <div class="mt-6 w-full max-w-[320px]">
+              <h3 class="text-[14px] font-medium text-ink">Медицинская лицензия</h3>
+              <p class="mt-1 text-[11px] text-muted leading-[1.5]">№ Л041-01189-27/01567624 от 28.11.2024 · Росздравнадзор · ООО «ДЕНТИКА»</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center tablet:items-start">
+            <div class="w-full max-w-[320px] max-h-[400px] aspect-[3/4] bg-white border border-line/80 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.025)] tablet:rotate-1 flex">
+              <div class="w-full h-full border border-line/60 p-4 flex flex-col justify-between">
+                <span class="text-[10px] text-muted">Берега / 02</span>
+                <div class="flex flex-col items-center text-center px-2">
+                  <svg class="w-10 h-10 text-line mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M5 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M7 16.5 8 22l-3-1-3 1 1-5.5"/>
+                  </svg>
+                  <p class="text-[15px] leading-[1.35] text-muted font-normal">Дипломы<br />специалистов</p>
+                  <div class="mt-6 w-24 space-y-1.5">
+                    <div class="h-px bg-line/70 w-full"></div>
+                    <div class="h-px bg-line/70 w-4/5 mx-auto"></div>
+                    <div class="h-px bg-line/70 w-3/5 mx-auto"></div>
+                  </div>
+                </div>
+                <span class="text-[10px] text-muted/80 text-center">Доступны для ознакомления в клинике</span>
+              </div>
+            </div>
+            <div class="mt-6 w-full max-w-[320px]">
+              <h3 class="text-[14px] font-medium text-ink">Дипломы специалистов</h3>
+              <p class="mt-1 text-[11px] text-muted">Базовое медицинское образование врачей</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-center tablet:items-start">
+            <div class="w-full max-w-[320px] max-h-[400px] aspect-[3/4] bg-white border border-line/80 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.025)] tablet:-rotate-1 flex">
+              <div class="w-full h-full border border-line/60 p-4 flex flex-col justify-between">
+                <span class="text-[10px] text-muted">Берега / 03</span>
+                <div class="flex flex-col items-center text-center px-2">
+                  <svg class="w-10 h-10 text-line mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M5 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M7 16.5 8 22l-3-1-3 1 1-5.5"/>
+                  </svg>
+                  <p class="text-[15px] leading-[1.35] text-muted font-normal">Повышение<br />квалификации</p>
+                  <div class="mt-6 w-24 space-y-1.5">
+                    <div class="h-px bg-line/70 w-full"></div>
+                    <div class="h-px bg-line/70 w-4/5 mx-auto"></div>
+                    <div class="h-px bg-line/70 w-3/5 mx-auto"></div>
+                  </div>
+                </div>
+                <span class="text-[10px] text-muted/80 text-center">Сертификаты и курсы</span>
+              </div>
+            </div>
+            <div class="mt-6 w-full max-w-[320px]">
+              <h3 class="text-[14px] font-medium text-ink">Повышение квалификации</h3>
+              <p class="mt-1 text-[11px] text-muted">Регулярное обучение и сертификаты</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 5: DOCTORS (#doctors)                                      -->
+      <!-- ================================================================== -->
+      <section id="doctors" class="bg-paper px-6 tablet:px-8 desktop:px-12 py-16 tablet:py-24">
+        <div class="flex items-center justify-between text-[11px] tablet:text-[12px] text-muted">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="text-brand font-medium text-[14px] leading-none">+</span>
+            <span>Наши врачи</span>
+          </span>
+          <span>05 / Берега Здоровья</span>
+        </div>
+
+        <div class="mt-10 flex flex-col tablet:flex-row tablet:items-end justify-between gap-6">
+          <h2 class="text-[42px] tablet:text-[clamp(42px,4.5vw,64px)] font-medium leading-[1.08] tracking-[-0.05em]">
+            Внимательные люди.<br />
+            <span class="text-muted">Точная работа.</span>
+          </h2>
+          <p class="text-[12px] leading-[1.7] text-muted max-w-[280px]">
+            Знакомство с врачом — первый шаг<br />
+            к спокойному и понятному лечению.
+          </p>
+        </div>
+
+        <div id="doctors-grid" class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 desktop:gap-x-8 gap-y-12">
+          <!-- Заполняется из JS -->
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 6: LOCATION (#contacts)                                    -->
+      <!-- ================================================================== -->
+      <section id="contacts" class="bg-paper border-t border-b border-line px-6 tablet:px-8 desktop:px-12 py-16 tablet:py-24">
+        <div class="flex items-center justify-between text-[11px] tablet:text-[12px] text-muted">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="text-brand font-medium text-[14px] leading-none">+</span>
+            <span>Где нас найти</span>
+          </span>
+          <span>06 / Берега Здоровья</span>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 tablet:grid-cols-[0.85fr_1.15fr] gap-12 desktop:gap-24 items-start">
+          <div>
+            <h2 class="text-[42px] tablet:text-[clamp(42px,4.5vw,64px)] font-medium leading-[1.08] tracking-[-0.05em]">
+              Улыбка<br />
+              <span class="text-muted">ближе.</span>
+            </h2>
+
+            <p class="mt-10 text-[20px] tablet:text-[24px] leading-[1.35] font-normal text-ink">
+              г. Хабаровск,<br />
+              ул. Нагишкина, 2а, 1 этаж
+            </p>
+            <p class="mt-2 text-[12px] text-muted">Ранее «Стоматология на Нагишкина»</p>
+
+            <div class="mt-6 flex flex-col gap-1.5 text-[16px] font-medium tabular-nums">
+              <a href="tel:+74212950595" class="text-ink hover:text-accent-ink transition-colors w-fit">+7 (4212) 95-05-95</a>
+              <a href="tel:+79147722266" class="text-ink hover:text-accent-ink transition-colors w-fit">+7 (914) 772-22-66</a>
+            </div>
+
+            <div class="mt-7 border-t border-b border-line py-5 space-y-3 text-[12px] tablet:text-[13px]">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-muted">Понедельник — пятница</span>
+                <span class="text-ink tabular-nums">09:00 — 20:00</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-muted">Суббота</span>
+                <span class="text-ink tabular-nums">09:00 — 16:00</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-muted">Воскресенье</span>
+                <span class="text-muted">выходной</span>
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <a
+                href="https://2gis.ru/khabarovsk/firm/70000001097459986"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-4 text-[12px] tablet:text-[13px] font-medium text-ink border-b border-ink pb-2 hover:opacity-70 transition-opacity"
+              >
+                <span>Открыть в 2ГИС</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+                </svg>
+              </a>
+              <a
+                href="https://yandex.ru/maps/?text=%D0%A5%D0%B0%D0%B1%D0%B0%D1%80%D0%BE%D0%B2%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9D%D0%B0%D0%B3%D0%B8%D1%88%D0%BA%D0%B8%D0%BD%D0%B0%2C%202%D0%B0"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-4 text-[12px] tablet:text-[13px] font-medium text-muted border-b border-line pb-2 hover:text-ink hover:border-ink transition-colors"
+              >
+                <span>Открыть в Яндекс Картах</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Architectural SVG Map -->
+          <div class="relative min-h-[360px] tablet:min-h-[480px] w-full overflow-hidden bg-[#E4E6E7] select-none rounded-[6px]">
+            <svg viewBox="0 0 700 520" class="w-full h-full min-h-[360px] tablet:min-h-[480px] object-cover block" preserveAspectRatio="xMidYMid slice" aria-label="Схема проезда к клинике Берега Здоровья в Хабаровске">
+              <rect width="700" height="520" fill="#E4E6E7" />
+              <polygon points="62,48 220,24 268,108 134,128" fill="#D5D8DA" />
+              <polygon points="74,232 178,196 218,260 104,312" fill="#D5D8DA" />
+              <polygon points="406,36 534,12 560,88 438,116" fill="#D5D8DA" />
+              <polygon points="434,338 548,296 598,376 482,428" fill="#D5D8DA" />
+              <polygon points="0,428 164,382 292,462 240,520 0,520" fill="#C9D3CE" />
+              <g stroke="#F5F5F4" stroke-linecap="round" fill="none">
+                <path d="M-20 156 L192 128 L338 286 L516 540" stroke-width="22" />
+                <path d="M-20 398 L720 78" stroke-width="20" />
+                <path d="M342 -20 L294 114 L720 298" stroke-width="18" />
+                <path d="M238 540 L634 -20" stroke-width="18" />
+              </g>
+              <g stroke="#C8CCCF" stroke-width="1" fill="none">
+                <path d="M-20 156 L192 128 L338 286 L516 540" />
+                <path d="M-20 398 L720 78" />
+                <path d="M342 -20 L294 114 L720 298" />
+                <path d="M238 540 L634 -20" />
+              </g>
+              <path d="M188 128 L316 272 L382 238" fill="none" stroke="#0D8580" stroke-width="3.5" stroke-dasharray="9 7" stroke-linecap="round" />
+              <circle cx="188" cy="128" r="5" fill="#010101" />
+              <text x="410" y="136" fill="#626262" font-size="13" transform="rotate(23 410 136)">ул. Ким Ю Чена</text>
+              <text x="392" y="346" fill="#626262" font-size="13" transform="rotate(-24 392 346)">ул. Нагишкина</text>
+              <text x="48" y="352" fill="#626262" font-size="13" transform="rotate(-24 48 352)">ул. Карла Маркса</text>
+            </svg>
+
+            <span class="absolute left-5 top-5 text-[11px] text-muted">Хабаровск / схема района</span>
+            <a href="https://2gis.ru/khabarovsk/firm/70000001097459986" target="_blank" rel="noopener noreferrer" class="absolute bottom-5 right-5 inline-flex items-center gap-1.5 text-[11px] text-muted hover:text-ink transition-colors">
+              Маршрут в 2ГИС
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+
+            <!-- Clinic Pin -->
+            <div class="absolute left-[55%] top-[43%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+              <div class="w-20 h-20 rounded-full border border-brand/40 flex items-center justify-center">
+                <div class="w-16 h-16 rounded-full bg-brand text-white flex items-center justify-center shadow-sm">
+                  <svg viewBox="0 0 76 102" class="w-8 h-8" fill="#FFFFFF" aria-hidden="true">
+                    <path d="M35 8 C24 8 20 18 20 28 C20 38 26 44 35 48 L35 8 Z M41 8 C52 8 56 18 56 28 C56 38 50 44 41 48 L41 8 Z M4 41 C4 30 14 26 24 26 C33 26 36 32 40 41 L4 41 Z M4 47 C4 58 14 62 24 62 C33 62 36 56 40 47 L4 47 Z M72 41 C72 30 62 26 52 26 C43 26 40 32 36 41 L72 41 Z M72 47 C72 58 62 62 52 62 C43 62 40 56 36 47 L72 47 Z M35 50 C26 54 20 60 20 70 C20 78 24 84 30 86 L30 94 L35 94 Z M41 50 L41 94 L46 94 L46 86 C52 84 56 78 56 70 C56 60 50 54 41 50 Z"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="mt-2 bg-white px-3.5 py-2 text-[11px] font-medium text-ink shadow-[0_6px_18px_rgba(0,0,0,0.06)] whitespace-nowrap rounded-[4px]">
+                Берега Здоровья · Нагишкина, 2а
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 7: APPOINTMENT FORM (#appointment)                         -->
+      <!-- ================================================================== -->
+      <section id="appointment" class="grid grid-cols-1 tablet:grid-cols-[0.9fr_1.1fr]">
+        <div class="bg-white px-6 tablet:px-8 desktop:px-12 py-16 tablet:py-24 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-[11px] tablet:text-[12px] text-muted">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="text-brand font-medium text-[14px] leading-none">+</span>
+                <span>Запись на приём</span>
+              </span>
+              <span>07 / Берега Здоровья</span>
+            </div>
+
+            <h2 class="mt-10 text-[clamp(36px,11.5vw,46px)] tablet:text-[clamp(36px,4.7vw,72px)] font-medium leading-[1.05] tracking-[-0.05em]">
+              Первый шаг —<br />
+              <span class="text-muted">познакомиться.</span>
+            </h2>
+
+            <p class="mt-8 text-[14px] leading-[1.8] text-muted max-w-[400px]">
+              Оставьте имя и телефон. Мы перезвоним вам, уточним детали и подберём подходящего врача под вашу задачу.
+            </p>
+
+            <div class="mt-10 flex items-center gap-4 text-[12px] text-[#0A6B66]">
+              <span class="w-10 h-px bg-[#7CC2BE] shrink-0"></span>
+              <span>Первичный приём бесплатно при проведении процедуры в этот же день.</span>
+            </div>
+          </div>
+
+          <p class="mt-12 text-[11px] leading-[1.6] text-muted max-w-[340px]">
+            Или позвоните напрямую: <a href="tel:+74212950595" class="text-ink hover:underline tabular-nums">+7 (4212) 95-05-95</a>
+          </p>
+        </div>
+
+        <div class="bg-[#DCEFED] px-6 tablet:px-8 desktop:px-16 py-16 tablet:py-24 flex items-center">
+          <div class="w-full max-w-[600px] mx-auto">
+            <div id="appointment-form-wrap">
+              <h3 class="text-[28px] font-medium leading-[1.15] tracking-[-0.04em] text-ink">
+                Давайте начнём
+              </h3>
+              <p class="mt-2 text-[13px] text-[#265C59]">
+                Достаточно пары слов о себе
+              </p>
+
+              <form id="appointment-form" novalidate class="mt-8">
+                <fieldset id="appointment-fieldset" class="space-y-5 border-0 p-0 m-0">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 tablet:grid-cols-1 desktop:grid-cols-2 gap-4">
+                    <div>
+                      <label for="f-name" class="block text-[12px] font-medium text-ink mb-2">Ваше имя</label>
+                      <input
+                        id="f-name"
+                        name="name"
+                        type="text"
+                        required
+                        placeholder="Как к вам обращаться"
+                        data-ym-mask="true"
+                        class="ym-disable-tracklink w-full min-h-[56px] px-4 rounded-[8px] bg-white/90 border border-[#B2D6D2] text-[15px] text-ink placeholder:text-muted/65 focus:border-[#0D8580] focus:ring-2 focus:ring-[#0D8580]/15 focus:outline-none transition-colors"
+                      />
+                      <p id="err-name" role="alert" class="mt-1.5 text-[12px] text-[#813B30] hidden"></p>
+                    </div>
+
+                    <div>
+                      <label for="f-phone" class="block text-[12px] font-medium text-ink mb-2">Телефон</label>
+                      <input
+                        id="f-phone"
+                        name="phone"
+                        type="tel"
+                        required
+                        placeholder="+7 (999) 123-45-67"
+                        data-ym-mask="true"
+                        class="ym-disable-tracklink w-full min-h-[56px] px-4 rounded-[8px] bg-white/90 border border-[#B2D6D2] text-[15px] text-ink placeholder:text-muted/65 focus:border-[#0D8580] focus:ring-2 focus:ring-[#0D8580]/15 focus:outline-none transition-colors tabular-nums"
+                      />
+                      <p id="err-phone" role="alert" class="mt-1.5 text-[12px] text-[#813B30] hidden"></p>
+                    </div>
+
+                    <div>
+                      <label for="f-birth-date" class="block text-[12px] font-medium text-ink mb-2">Дата рождения</label>
+                      <input
+                        id="f-birth-date"
+                        name="birthDate"
+                        type="date"
+                        min="1920-01-01"
+                        required
+                        data-ym-mask="true"
+                        class="ym-disable-tracklink w-full min-h-[56px] px-4 rounded-[8px] bg-white/90 border border-[#B2D6D2] text-[15px] text-ink focus:border-[#0D8580] focus:ring-2 focus:ring-[#0D8580]/15 focus:outline-none transition-colors tabular-nums"
+                      />
+                      <p id="err-birth-date" role="alert" class="mt-1.5 text-[12px] text-[#813B30] hidden"></p>
+                    </div>
+
+                    <div>
+                      <div class="flex items-center justify-between mb-2">
+                        <label for="f-direction" class="text-[12px] font-medium text-ink">Что вас интересует</label>
+                        <span class="text-[11px] text-[#3E7572]">Необязательно</span>
+                      </div>
+                      <select
+                        id="f-direction"
+                        name="directionId"
+                        data-ym-mask="true"
+                        class="ym-disable-tracklink w-full min-h-[56px] px-4 rounded-[8px] bg-white/90 border border-[#B2D6D2] text-[15px] text-ink focus:border-[#0D8580] focus:ring-2 focus:ring-[#0D8580]/15 focus:outline-none transition-colors"
+                      >
+                        <option value="">Нужна консультация</option>
+                      </select>
+                    </div>
+
+                    <div class="sm:col-span-2 tablet:col-span-1 desktop:col-span-2">
+                      <div class="flex items-center justify-between mb-2">
+                        <label for="f-date" class="text-[12px] font-medium text-ink">Удобная дата</label>
+                        <span class="text-[11px] text-[#3E7572]">Необязательно</span>
+                      </div>
+                      <input
+                        id="f-date"
+                        name="preferredDate"
+                        type="date"
+                        data-ym-mask="true"
+                        class="ym-disable-tracklink w-full min-h-[56px] px-4 rounded-[8px] bg-white/90 border border-[#B2D6D2] text-[15px] text-ink focus:border-[#0D8580] focus:ring-2 focus:ring-[#0D8580]/15 focus:outline-none transition-colors"
+                      />
+                      <p id="err-date" role="alert" class="mt-1.5 text-[12px] text-[#813B30] hidden"></p>
+                    </div>
+                  </div>
+
+                  <!-- Блок согласия родителя (появляется, если пациенту < 14 лет) -->
+                  <div id="parental-consent-box" class="hidden p-4 rounded-[8px] bg-[#FEF7E0] border border-[#E6C766]">
+                    <label class="flex items-start gap-3 cursor-pointer select-none">
+                      <input
+                        id="f-parental-consent"
+                        name="parentalConsent"
+                        type="checkbox"
+                        data-ym-mask="true"
+                        class="ym-disable-tracklink mt-0.5 w-4 h-4 rounded border-[#C7A744] accent-[#0B4F4C] shrink-0"
+                      />
+                      <span class="text-[12px] leading-[1.5] text-[#4A3B0D] font-medium">
+                        Пациенту меньше 14 лет: я являюсь родителем / законным представителем и даю согласие на обработку данных ребёнка
+                      </span>
+                    </label>
+                    <p id="err-parental-consent" role="alert" class="mt-1.5 text-[12px] text-[#813B30] hidden"></p>
+                  </div>
+
+                  <!-- Раздельные согласия (152-ФЗ и ФЗ «О рекламе») -->
+                  <div class="space-y-3">
+                    <div>
+                      <label class="flex items-start gap-3 cursor-pointer select-none">
+                        <input
+                          id="f-consent"
+                          name="consent"
+                          type="checkbox"
+                          data-ym-mask="true"
+                          class="ym-disable-tracklink mt-0.5 w-4 h-4 rounded border-[#B2D6D2] accent-[#0D8580] shrink-0"
+                        />
+                        <span class="text-[12px] leading-[1.5] text-[#1D4E4B]">
+                          Я согласен на обработку персональных данных в соответствии с
+                          <button type="button" data-open-privacy class="underline text-[#0B4F4C] hover:opacity-75 font-medium">Политикой конфиденциальности</button>
+                        </span>
+                      </label>
+                      <p id="err-consent" role="alert" class="mt-1.5 text-[12px] text-[#813B30] hidden"></p>
+                    </div>
+
+                    <div>
+                      <label class="flex items-start gap-3 cursor-pointer select-none">
+                        <input
+                          id="f-marketing-consent"
+                          name="marketingConsent"
+                          type="checkbox"
+                          data-ym-mask="true"
+                          class="ym-disable-tracklink mt-0.5 w-4 h-4 rounded border-[#B2D6D2] accent-[#0D8580] shrink-0"
+                        />
+                        <span class="text-[12px] leading-[1.5] text-[#356966]">
+                          Согласен на получение рекламных и информационных сообщений (акции, напоминания о визите) — необязательно
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <button
+                    id="appointment-submit"
+                    type="submit"
+                    class="w-full min-h-[56px] px-6 rounded-[8px] bg-[#0B4F4C] hover:bg-[#073A38] text-white text-[14px] font-medium flex items-center justify-between transition-colors disabled:opacity-70"
+                  >
+                    <span id="appointment-submit-label">Оставить заявку</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+                    </svg>
+                  </button>
+                </fieldset>
+              </form>
+            </div>
+
+            <!-- Success State -->
+            <div id="appointment-success" class="hidden py-6">
+              <div class="w-12 h-12 rounded-full bg-[#0B4F4C] text-white flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </div>
+              <h3 class="mt-6 text-[28px] font-medium leading-[1.15] tracking-[-0.04em] text-ink">
+                Заявка принята
+              </h3>
+              <p class="mt-3 text-[14px] text-[#0B4F4C]">
+                Номер заявки <span id="success-request-id" class="font-medium tabular-nums"></span>
+              </p>
+              <p class="mt-4 text-[13px] leading-[1.7] text-[#265C59] max-w-[440px]">
+                Мы свяжемся с вами в рабочее время, уточним детали и подберём удобное время для визита в «Берега Здоровья».
+              </p>
+              <button
+                id="appointment-reset"
+                type="button"
+                class="mt-8 min-h-[48px] px-6 rounded-[8px] bg-white/90 hover:bg-white border border-[#B2D6D2] text-[13px] font-medium text-ink transition-colors"
+              >
+                Оставить ещё одну заявку
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- SECTION 8: FAQ (#faq)                                              -->
+      <!-- ================================================================== -->
+      <section id="faq" class="bg-paper px-6 tablet:px-8 desktop:px-12 py-16 tablet:py-24">
+        <div class="flex items-center justify-between text-[11px] tablet:text-[12px] text-muted">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="text-brand font-medium text-[14px] leading-none">+</span>
+            <span>Частые вопросы</span>
+          </span>
+          <span>08 / Берега Здоровья</span>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 tablet:grid-cols-[0.75fr_1.25fr] gap-12 tablet:gap-16 items-start">
+          <div>
+            <h2 class="text-[42px] tablet:text-[clamp(42px,4.5vw,64px)] font-medium leading-[1.08] tracking-[-0.05em]">
+              Можно<br />
+              <span class="text-muted">спросить.</span>
+            </h2>
+            <p class="mt-6 text-[12px] tablet:text-[13px] leading-[1.7] text-muted max-w-[260px]">
+              Отвечаем на то, что важно знать до первого визита в клинику.
+            </p>
+            <a href="#appointment" class="mt-8 inline-block text-[13px] font-medium text-ink border-b border-ink pb-1.5 hover:opacity-70 transition-opacity">
+              Обсудить свой вопрос
+            </a>
+          </div>
+
+          <div id="faq-list" class="border-t border-line divide-y divide-line">
+            <!-- Заполняется из JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================================================================== -->
+    <!-- FOOTER                                                               -->
+    <!-- FOOTER -->
+    <footer class="bg-ink text-paper px-6 tablet:px-8 desktop:px-12 py-8">
+      <div class="flex flex-col tablet:flex-row tablet:items-center justify-between gap-6">
+        <a href="#top" aria-label="Берега Здоровья — на главную" class="inline-flex items-center hover:opacity-90 transition-opacity shrink-0">
+          <svg viewBox="0 0 436 124" class="h-[38px] w-auto block" role="img" aria-label="Берега Здоровья">
+            <g fill="#FFFFFF">
+              <path d="M35 8 C24 8 20 18 20 28 C20 38 26 44 35 48 C35 38 35 18 35 8 Z M30 16 C30 22 30 34 30 39 C26 36 25 32 25 27 C25 22 27 18 30 16 Z"/>
+              <path d="M41 8 C52 8 56 18 56 28 C56 38 50 44 41 48 C41 38 41 18 41 8 Z M46 16 C49 18 51 22 51 27 C51 32 50 36 46 39 C46 34 46 22 46 16 Z"/>
+              <path d="M2 41 C2 30 12 26 22 26 C31 26 36 32 40 41 C30 41 12 41 2 41 Z M9 36 C15 36 27 36 32 36 C29 32 25 31 20 31 C15 31 11 33 9 36 Z"/>
+              <path d="M2 47 C2 58 12 62 22 62 C31 62 36 56 40 47 C30 47 12 47 2 47 Z M9 52 C11 55 15 57 20 57 C25 57 29 56 32 52 C27 52 15 52 9 52 Z"/>
+              <path d="M74 41 C74 30 64 26 54 26 C45 26 40 32 36 41 C46 41 64 41 74 41 Z M67 36 C65 33 61 31 56 31 C51 31 47 32 44 36 C49 36 61 36 67 36 Z"/>
+              <path d="M74 47 C74 58 64 62 54 62 C45 62 40 56 36 47 C46 47 64 47 74 47 Z M67 52 C61 52 49 52 44 52 C47 56 51 57 56 57 C61 57 65 55 67 52 Z"/>
+              <path d="M35 50 C26 54 20 60 20 70 C20 77 24 83 30 85 L30 92 L8 92 L8 97 L35 97 L35 50 Z M30 58 L30 79 C27 77 25 74 25 69 C25 64 26 60 30 58 Z"/>
+              <path d="M41 50 L41 97 L57 97 C64 97 68 100 73 106 C79 113 85 116 95 116 L432 116 L432 111 L95 111 C87 111 82 108 77 102 C71 95 66 92 57 92 L46 92 L46 85 C52 83 56 77 56 70 C56 60 50 54 41 50 Z M46 58 C50 60 51 64 51 69 C51 74 49 77 46 79 L46 58 Z"/>
+            </g>
+            <g fill="#3DA6A0">
+              <path d="M12 16 C18 16 22 20 22 26 C16 26 12 22 12 16 Z"/>
+              <path d="M64 16 C64 22 60 26 54 26 C54 20 58 16 64 16 Z"/>
+              <path d="M12 72 C12 66 16 62 22 62 C22 68 18 72 12 72 Z"/>
+              <path d="M64 72 C58 72 54 68 54 62 C60 62 64 66 64 72 Z"/>
+              <path d="M8 103 L54 103 C61 103 65 106 70 112 C76 119 82 122 92 122 L432 122 L432 117 L92 117 C84 117 79 114 74 108 C68 101 63 98 54 98 L8 98 Z"/>
+            </g>
+            <text x="88" y="96" fill="#FFFFFF" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="29" letter-spacing="0.4">БЕРЕГА ЗДОРОВЬЯ</text>
+          </svg>
+        </a>
+
+        <nav aria-label="Навигация в подвале" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[12px] text-paper/75">
+          <a href="#services" class="hover:text-paper transition-colors">Услуги</a>
+          <a href="#about" class="hover:text-paper transition-colors">О нас</a>
+          <a href="#certificates" class="hover:text-paper transition-colors">Документы</a>
+          <a href="#doctors" class="hover:text-paper transition-colors">Врачи</a>
+          <a href="#contacts" class="hover:text-paper transition-colors">Контакты</a>
+          <a href="#appointment" class="hover:text-paper transition-colors">Запись</a>
+          <a href="#faq" class="hover:text-paper transition-colors">Вопросы</a>
+          <button type="button" data-open-privacy class="text-paper/65 hover:text-paper transition-colors">Политика конфиденциальности</button>
+          <button type="button" id="open-cookie-settings-btn" class="text-paper/65 hover:text-paper transition-colors">Настройки cookie</button>
+          <button type="button" id="open-admin-btn" class="text-paper/45 hover:text-paper transition-colors">Админка</button>
+        </nav>
+
+        <a href="#top" class="inline-flex items-center gap-2 text-[12px] text-paper hover:opacity-75 transition-opacity self-start tablet:self-auto">
+          <span>Наверх</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-paper/15 flex flex-col tablet:flex-row tablet:items-center justify-between gap-4 text-[11px] text-paper/50">
+        <span>ООО «ДЕНТИКА» · ИНН/КПП 2700036912/270001001 · ОГРН 1242700013610 · Лицензия № Л041-01189-27/01567624 от 28.11.2024</span>
+        <span class="tablet:text-right uppercase">
+          ИМЕЮТСЯ ПРОТИВОПОКАЗАНИЯ, НЕОБХОДИМА КОНСУЛЬТАЦИЯ СПЕЦИАЛИСТА.
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- LEGAL MODALS & COOKIE BANNER                                           -->
+  <!-- ====================================================================== -->
+  <dialog id="privacy-policy-dialog" class="w-[calc(100%-32px)] max-w-[680px] max-h-[86svh] rounded-[12px] p-0 bg-white text-ink shadow-2xl border border-line overflow-hidden">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-line bg-[#FAFAFA]">
+      <h2 class="text-[18px] font-medium tracking-[-0.03em]">Политика конфиденциальности</h2>
+      <button id="privacy-close-x" type="button" aria-label="Закрыть" class="w-8 h-8 rounded-[6px] flex items-center justify-center text-muted hover:text-ink">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div class="p-6 overflow-y-auto max-h-[calc(86svh-124px)] space-y-4 text-[13px] leading-[1.7] text-ink/85">
+      <p><strong>1. Оператор персональных данных.</strong> Настоящая Политика разработана в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных» и действует в отношении данных, которые получает <strong>ООО «ДЕНТИКА»</strong> (клиника «Берега Здоровья», ИНН/КПП 2700036912/270001001, ОГРН 1242700013610, адрес: 680000, г. Хабаровск, ул. Нагишкина, д. 2а, 1 этаж, лицензия № Л041-01189-27/01567624 от 28.11.2024).</p>
+      <p><strong>2. Состав обрабатываемых данных.</strong> При заполнении формы записи на приём пользователь предоставляет: имя, номер телефона, дату рождения, интересующее направление и желаемую дату визита. Для пациентов младше 14 лет обработка осуществляется исключительно при подтверждённом согласии родителя или законного представителя.</p>
+      <p><strong>3. Цели обработки.</strong> Запись на приём, обратная связь для уточнения времени визита, а также направление информационных и рекламных сообщений (акции, напоминания о приёме) — только при наличии отдельного добровольного согласия пользователя (ст. 18 ФЗ «О рекламе»).</p>
+      <p><strong>4. Файлы cookie и веб-аналитика.</strong> Сайт может использовать технические cookie (localStorage) для корректной работы и сервис веб-аналитики Яндекс Метрика только после явного согласия пользователя в cookie-баннере. Запись содержимого полей ввода в Вебвизоре отключена.</p>
+      <p><strong>5. Права субъекта и отзыв согласия.</strong> Пользователь вправе в любой момент запросить уточнение, удаление персональных данных или отписаться от рекламных сообщений, обратившись по телефону +7 (4212) 95-05-95 или по адресу клиники: г. Хабаровск, ул. Нагишкина, 2а.</p>
+    </div>
+    <div class="px-6 py-3.5 border-t border-line bg-[#FAFAFA] flex justify-end">
+      <button id="privacy-close-btn" type="button" class="h-[38px] px-5 rounded-[8px] bg-ink text-white text-[13px] font-medium hover:bg-ink/90 transition-colors">
+        Понятно
+      </button>
+    </div>
+  </dialog>
+
+  <div id="cookie-banner" role="dialog" aria-label="Уведомление об использовании cookie" class="hidden fixed bottom-4 left-4 right-4 tablet:left-6 tablet:right-6 desktop:max-w-[760px] desktop:left-1/2 desktop:-translate-x-1/2 z-50 bg-ink text-paper border border-paper/15 rounded-[12px] p-4 tablet:p-5 shadow-2xl">
+    <div class="flex flex-col tablet:flex-row tablet:items-center justify-between gap-4">
+      <p class="text-[12px] leading-[1.6] text-paper/85">
+        Мы используем файлы cookie и можем запускать веб-аналитику (Яндекс Метрика без записи полей ввода) только с вашего согласия. Подробнее — в
+        <button type="button" data-open-privacy class="underline text-white hover:text-brand transition-colors">Политике конфиденциальности</button>.
+      </p>
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="cookie-reject-btn" type="button" class="h-[38px] px-4 rounded-[8px] border border-paper/25 text-paper/85 hover:text-paper hover:border-paper text-[12px] font-medium transition-colors">
+          Отклонить
+        </button>
+        <button id="cookie-accept-btn" type="button" class="h-[38px] px-4 rounded-[8px] bg-brand hover:bg-brand/90 text-white text-[12px] font-medium transition-colors">
+          Принять
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- ADMIN PANEL CONTAINER (#/admin)                                        -->
+  <!-- ====================================================================== -->
+  <div id="admin-app" class="hidden min-h-screen bg-[#F6F7F8] text-ink">
+    <!-- Admin Login Screen -->
+    <div id="admin-login-view" class="min-h-screen flex items-center justify-center px-6 py-12">
+      <div class="w-full max-w-[384px]">
+        <a href="#top" id="admin-login-logo" class="inline-flex items-center hover:opacity-85 transition-opacity">
+          <svg viewBox="0 0 436 124" class="h-[46px] w-auto block" role="img" aria-label="Берега Здоровья">
+            <g fill="#0D8580">
+              <path d="M35 8 C24 8 20 18 20 28 C20 38 26 44 35 48 C35 38 35 18 35 8 Z M30 16 C30 22 30 34 30 39 C26 36 25 32 25 27 C25 22 27 18 30 16 Z"/>
+              <path d="M41 8 C52 8 56 18 56 28 C56 38 50 44 41 48 C41 38 41 18 41 8 Z M46 16 C49 18 51 22 51 27 C51 32 50 36 46 39 C46 34 46 22 46 16 Z"/>
+              <path d="M2 41 C2 30 12 26 22 26 C31 26 36 32 40 41 C30 41 12 41 2 41 Z M9 36 C15 36 27 36 32 36 C29 32 25 31 20 31 C15 31 11 33 9 36 Z"/>
+              <path d="M2 47 C2 58 12 62 22 62 C31 62 36 56 40 47 C30 47 12 47 2 47 Z M9 52 C11 55 15 57 20 57 C25 57 29 56 32 52 C27 52 15 52 9 52 Z"/>
+              <path d="M74 41 C74 30 64 26 54 26 C45 26 40 32 36 41 C46 41 64 41 74 41 Z M67 36 C65 33 61 31 56 31 C51 31 47 32 44 36 C49 36 61 36 67 36 Z"/>
+              <path d="M74 47 C74 58 64 62 54 62 C45 62 40 56 36 47 C46 47 64 47 74 47 Z M67 52 C61 52 49 52 44 52 C47 56 51 57 56 57 C61 57 65 55 67 52 Z"/>
+              <path d="M35 50 C26 54 20 60 20 70 C20 77 24 83 30 85 L30 92 L8 92 L8 97 L35 97 L35 50 Z M30 58 L30 79 C27 77 25 74 25 69 C25 64 26 60 30 58 Z"/>
+              <path d="M41 50 L41 97 L57 97 C64 97 68 100 73 106 C79 113 85 116 95 116 L432 116 L432 111 L95 111 C87 111 82 108 77 102 C71 95 66 92 57 92 L46 92 L46 85 C52 83 56 77 56 70 C56 60 50 54 41 50 Z M46 58 C50 60 51 64 51 69 C51 74 49 77 46 79 L46 58 Z"/>
+            </g>
+            <g fill="#3DA6A0">
+              <path d="M12 16 C18 16 22 20 22 26 C16 26 12 22 12 16 Z"/>
+              <path d="M64 16 C64 22 60 26 54 26 C54 20 58 16 64 16 Z"/>
+              <path d="M12 72 C12 66 16 62 22 62 C22 68 18 72 12 72 Z"/>
+              <path d="M64 72 C58 72 54 68 54 62 C60 62 64 66 64 72 Z"/>
+              <path d="M8 103 L54 103 C61 103 65 106 70 112 C76 119 82 122 92 122 L432 122 L432 117 L92 117 C84 117 79 114 74 108 C68 101 63 98 54 98 L8 98 Z"/>
+            </g>
+            <text x="88" y="96" fill="#0D8580" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="29" letter-spacing="0.4">БЕРЕГА ЗДОРОВЬЯ</text>
+          </svg>
+        </a>
+
+        <h1 class="mt-10 text-[28px] font-medium leading-[1.15] tracking-[-0.04em] text-ink">
+          Управление клиникой
+        </h1>
+        <p class="mt-2 text-[13px] text-muted">
+          Заявки, цены и команда — в одном месте.
+        </p>
+
+        <form id="admin-login-form" novalidate class="mt-8 space-y-4">
+          <div>
+            <label for="admin-username" class="block text-[12px] text-muted mb-1.5">Логин</label>
+            <input
+              id="admin-username"
+              type="text"
+              autocomplete="username"
+              placeholder="admin"
+              class="w-full h-[44px] px-3.5 rounded-[8px] bg-white border border-line text-[14px] text-ink focus:border-ink focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="admin-password" class="block text-[12px] text-muted mb-1.5">Пароль</label>
+            <input
+              id="admin-password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="w-full h-[44px] px-3.5 rounded-[8px] bg-white border border-line text-[14px] text-ink focus:border-ink focus:outline-none"
+            />
+          </div>
+          <p id="admin-login-error" role="alert" class="text-[12px] text-[#813B30] hidden"></p>
+          <button
+            id="admin-login-submit"
+            type="submit"
+            class="w-full h-[44px] px-4 rounded-[8px] bg-ink hover:bg-ink/90 text-white text-[13px] font-medium flex items-center justify-between transition-colors"
+          >
+            <span>Войти</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+            </svg>
+          </button>
+        </form>
+
+        <p class="mt-6 text-[11px] text-muted">
+          Доступ только для сотрудников клиники
+        </p>
+      </div>
+    </div>
+
+    <!-- Admin Authenticated Shell -->
+    <div id="admin-shell-view" class="hidden min-h-screen flex-col tablet:flex-row">
+      <aside class="hidden tablet:flex flex-col justify-between w-[224px] shrink-0 bg-white border-r border-line sticky top-0 h-screen p-5">
+        <div>
+          <svg viewBox="0 0 436 124" class="w-full max-w-[184px] h-auto block" role="img" aria-label="Берега Здоровья">
+            <g fill="#0D8580">
+              <path d="M35 8 C24 8 20 18 20 28 C20 38 26 44 35 48 C35 38 35 18 35 8 Z M30 16 C30 22 30 34 30 39 C26 36 25 32 25 27 C25 22 27 18 30 16 Z"/>
+              <path d="M41 8 C52 8 56 18 56 28 C56 38 50 44 41 48 C41 38 41 18 41 8 Z M46 16 C49 18 51 22 51 27 C51 32 50 36 46 39 C46 34 46 22 46 16 Z"/>
+              <path d="M2 41 C2 30 12 26 22 26 C31 26 36 32 40 41 C30 41 12 41 2 41 Z M9 36 C15 36 27 36 32 36 C29 32 25 31 20 31 C15 31 11 33 9 36 Z"/>
+              <path d="M2 47 C2 58 12 62 22 62 C31 62 36 56 40 47 C30 47 12 47 2 47 Z M9 52 C11 55 15 57 20 57 C25 57 29 56 32 52 C27 52 15 52 9 52 Z"/>
+              <path d="M74 41 C74 30 64 26 54 26 C45 26 40 32 36 41 C46 41 64 41 74 41 Z M67 36 C65 33 61 31 56 31 C51 31 47 32 44 36 C49 36 61 36 67 36 Z"/>
+              <path d="M74 47 C74 58 64 62 54 62 C45 62 40 56 36 47 C46 47 64 47 74 47 Z M67 52 C61 52 49 52 44 52 C47 56 51 57 56 57 C61 57 65 55 67 52 Z"/>
+              <path d="M35 50 C26 54 20 60 20 70 C20 77 24 83 30 85 L30 92 L8 92 L8 97 L35 97 L35 50 Z M30 58 L30 79 C27 77 25 74 25 69 C25 64 26 60 30 58 Z"/>
+              <path d="M41 50 L41 97 L57 97 C64 97 68 100 73 106 C79 113 85 116 95 116 L432 116 L432 111 L95 111 C87 111 82 108 77 102 C71 95 66 92 57 92 L46 92 L46 85 C52 83 56 77 56 70 C56 60 50 54 41 50 Z M46 58 C50 60 51 64 51 69 C51 74 49 77 46 79 L46 58 Z"/>
+            </g>
+            <g fill="#3DA6A0">
+              <path d="M12 16 C18 16 22 20 22 26 C16 26 12 22 12 16 Z"/>
+              <path d="M64 16 C64 22 60 26 54 26 C54 20 58 16 64 16 Z"/>
+              <path d="M12 72 C12 66 16 62 22 62 C22 68 18 72 12 72 Z"/>
+              <path d="M64 72 C58 72 54 68 54 62 C60 62 64 66 64 72 Z"/>
+              <path d="M8 103 L54 103 C61 103 65 106 70 112 C76 119 82 122 92 122 L432 122 L432 117 L92 117 C84 117 79 114 74 108 C68 101 63 98 54 98 L8 98 Z"/>
+            </g>
+            <text x="88" y="96" fill="#0D8580" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="29" letter-spacing="0.4">БЕРЕГА ЗДОРОВЬЯ</text>
+          </svg>
+          <p class="mt-2 text-[11px] text-muted">Управление клиникой</p>
+
+          <nav aria-label="Разделы админки" class="mt-8 space-y-1">
+            <button type="button" data-admin-tab="appointments" class="admin-nav-btn w-full min-h-[44px] px-3 rounded-[6px] flex items-center gap-3 text-[13px] font-medium transition-colors">
+              <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+              <span>Заявки</span>
+            </button>
+            <button type="button" data-admin-tab="prices" class="admin-nav-btn w-full min-h-[44px] px-3 rounded-[6px] flex items-center gap-3 text-[13px] font-medium transition-colors">
+              <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>Цены</span>
+            </button>
+            <button type="button" data-admin-tab="doctors" class="admin-nav-btn w-full min-h-[44px] px-3 rounded-[6px] flex items-center gap-3 text-[13px] font-medium transition-colors">
+              <svg class="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg>
+              <span>Врачи</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="pt-4 border-t border-line space-y-1">
+          <button type="button" id="admin-open-site" class="w-full min-h-[40px] px-2 rounded-[6px] flex items-center justify-between text-[12px] text-muted hover:text-ink transition-colors">
+            <span>Открыть сайт</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </button>
+          <button type="button" id="admin-logout-desktop" class="w-full min-h-[40px] px-2 rounded-[6px] flex items-center justify-between text-[12px] text-muted hover:text-ink transition-colors">
+            <span>Выйти</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Mobile Top Bar -->
+      <div class="tablet:hidden bg-white border-b border-line px-5 pt-4 pb-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <svg viewBox="0 0 436 124" class="h-[32px] w-auto block" role="img" aria-label="Берега Здоровья">
+              <g fill="#0D8580">
+                <path d="M35 8 C24 8 20 18 20 28 C20 38 26 44 35 48 C35 38 35 18 35 8 Z M30 16 C30 22 30 34 30 39 C26 36 25 32 25 27 C25 22 27 18 30 16 Z"/>
+                <path d="M41 8 C52 8 56 18 56 28 C56 38 50 44 41 48 C41 38 41 18 41 8 Z M46 16 C49 18 51 22 51 27 C51 32 50 36 46 39 C46 34 46 22 46 16 Z"/>
+                <path d="M2 41 C2 30 12 26 22 26 C31 26 36 32 40 41 C30 41 12 41 2 41 Z M9 36 C15 36 27 36 32 36 C29 32 25 31 20 31 C15 31 11 33 9 36 Z"/>
+                <path d="M2 47 C2 58 12 62 22 62 C31 62 36 56 40 47 C30 47 12 47 2 47 Z M9 52 C11 55 15 57 20 57 C25 57 29 56 32 52 C27 52 15 52 9 52 Z"/>
+                <path d="M74 41 C74 30 64 26 54 26 C45 26 40 32 36 41 C46 41 64 41 74 41 Z M67 36 C65 33 61 31 56 31 C51 31 47 32 44 36 C49 36 61 36 67 36 Z"/>
+                <path d="M74 47 C74 58 64 62 54 62 C45 62 40 56 36 47 C46 47 64 47 74 47 Z M67 52 C61 52 49 52 44 52 C47 56 51 57 56 57 C61 57 65 55 67 52 Z"/>
+                <path d="M35 50 C26 54 20 60 20 70 C20 77 24 83 30 85 L30 92 L8 92 L8 97 L35 97 L35 50 Z M30 58 L30 79 C27 77 25 74 25 69 C25 64 26 60 30 58 Z"/>
+                <path d="M41 50 L41 97 L57 97 C64 97 68 100 73 106 C79 113 85 116 95 116 L432 116 L432 111 L95 111 C87 111 82 108 77 102 C71 95 66 92 57 92 L46 92 L46 85 C52 83 56 77 56 70 C56 60 50 54 41 50 Z M46 58 C50 60 51 64 51 69 C51 74 49 77 46 79 L46 58 Z"/>
+              </g>
+              <g fill="#3DA6A0">
+                <path d="M12 16 C18 16 22 20 22 26 C16 26 12 22 12 16 Z"/>
+                <path d="M64 16 C64 22 60 26 54 26 C54 20 58 16 64 16 Z"/>
+                <path d="M12 72 C12 66 16 62 22 62 C22 68 18 72 12 72 Z"/>
+                <path d="M64 72 C58 72 54 68 54 62 C60 62 64 66 64 72 Z"/>
+                <path d="M8 103 L54 103 C61 103 65 106 70 112 C76 119 82 122 92 122 L432 122 L432 117 L92 117 C84 117 79 114 74 108 C68 101 63 98 54 98 L8 98 Z"/>
+              </g>
+              <text x="88" y="96" fill="#0D8580" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="29" letter-spacing="0.4">БЕРЕГА ЗДОРОВЬЯ</text>
+            </svg>
+            <p class="mt-1 text-[11px] text-muted">Управление клиникой</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="admin-open-site-mobile" aria-label="Открыть сайт" class="w-9 h-9 rounded-[6px] flex items-center justify-center text-muted hover:text-ink">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </button>
+            <button type="button" id="admin-logout-mobile" aria-label="Выйти" class="w-9 h-9 rounded-[6px] flex items-center justify-center text-muted hover:text-ink">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+        <nav class="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button type="button" data-admin-tab="appointments" class="admin-nav-btn min-h-[40px] px-3 rounded-[6px] flex items-center gap-2 text-[13px] font-medium whitespace-nowrap">
+            <span>Заявки</span>
+          </button>
+          <button type="button" data-admin-tab="prices" class="admin-nav-btn min-h-[40px] px-3 rounded-[6px] flex items-center gap-2 text-[13px] font-medium whitespace-nowrap">
+            <span>Цены</span>
+          </button>
+          <button type="button" data-admin-tab="doctors" class="admin-nav-btn min-h-[40px] px-3 rounded-[6px] flex items-center gap-2 text-[13px] font-medium whitespace-nowrap">
+            <span>Врачи</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Admin Main Content -->
+      <main class="flex-1 min-w-0 p-5 tablet:p-8 desktop:p-12">
+        <div class="max-w-[1120px]">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h1 id="admin-page-title" class="text-[28px] font-medium leading-[1.15] tracking-[-0.04em] text-ink">Заявки</h1>
+              <p id="admin-page-subtitle" class="mt-1 text-[12px] text-muted">Контакты пациентов и пожелания к визиту</p>
+            </div>
+            <span id="admin-current-user" class="hidden xs:inline-block text-[12px] text-muted pt-1">admin</span>
+          </div>
+
+          <!-- TAB 1: APPOINTMENTS -->
+          <div id="admin-tab-appointments" class="mt-8">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="relative w-full sm:w-[280px]">
+                <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input
+                  id="admin-search-input"
+                  type="text"
+                  placeholder="Имя или телефон"
+                  class="w-full h-[40px] pl-9 pr-3 rounded-[8px] bg-white border border-line text-[13px] text-ink placeholder:text-muted/70 focus:border-ink focus:outline-none"
+                />
+              </div>
+              <div class="flex items-center gap-3 ml-auto">
+                <span id="admin-appointments-total" class="text-[12px] text-muted tabular-nums">Всего: 0</span>
+                <button id="admin-refresh-btn" type="button" aria-label="Обновить список" class="w-9 h-9 rounded-[8px] bg-white border border-line flex items-center justify-center text-muted hover:text-ink transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4 bg-white border border-line rounded-[8px] overflow-x-auto">
+              <table class="w-full min-w-[960px] text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-line text-[11px] text-muted font-medium">
+                    <th class="py-3.5 px-4 font-medium">Дата заявки</th>
+                    <th class="py-3.5 px-4 font-medium">Пациент</th>
+                    <th class="py-3.5 px-4 font-medium">Дата рождения</th>
+                    <th class="py-3.5 px-4 font-medium">Телефон</th>
+                    <th class="py-3.5 px-4 font-medium">Направление</th>
+                    <th class="py-3.5 px-4 font-medium">Пожелание по дате</th>
+                    <th class="py-3.5 px-4 font-medium">Рассылка</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-appointments-tbody" class="divide-y divide-line text-[13px]"></tbody>
+              </table>
+            </div>
+
+            <div class="mt-4 flex items-center justify-between text-[12px] text-muted">
+              <span>По 20 заявок на странице</span>
+              <div class="flex items-center gap-2">
+                <button id="admin-page-prev" type="button" aria-label="Предыдущая страница" class="w-8 h-8 rounded-[6px] bg-white border border-line flex items-center justify-center text-ink disabled:opacity-40">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <span id="admin-page-indicator" class="tabular-nums min-w-[40px] text-center text-ink">1 / 1</span>
+                <button id="admin-page-next" type="button" aria-label="Следующая страница" class="w-8 h-8 rounded-[6px] bg-white border border-line flex items-center justify-center text-ink disabled:opacity-40">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: PRICES -->
+          <div id="admin-tab-prices" class="hidden mt-8 space-y-5"></div>
+
+          <!-- TAB 3: DOCTORS -->
+          <div id="admin-tab-doctors" class="hidden mt-8">
+            <div class="flex items-center justify-between gap-4">
+              <span id="admin-doctors-count" class="text-[12px] text-muted">На сайте: 3</span>
+              <button id="admin-add-doctor-btn" type="button" class="h-[40px] px-4 rounded-[8px] bg-ink hover:bg-ink/90 text-white text-[13px] font-medium inline-flex items-center gap-2 transition-colors">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                <span>Добавить врача</span>
+              </button>
+            </div>
+
+            <div id="admin-doctors-list" class="mt-4 bg-white border border-line rounded-[8px] divide-y divide-line"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Native Add Doctor Dialog -->
+    <dialog id="add-doctor-dialog" class="w-[calc(100%-32px)] max-w-[480px] max-h-[90svh] rounded-[12px] p-6 bg-white text-ink shadow-xl border border-line">
+      <div class="flex items-center justify-between">
+        <h2 class="text-[20px] font-medium tracking-[-0.03em]">Новый врач</h2>
+        <button id="dialog-close-x" type="button" aria-label="Закрыть" class="w-8 h-8 rounded-[6px] flex items-center justify-center text-muted hover:text-ink">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="add-doctor-form" novalidate class="mt-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="doc-first" class="block text-[12px] text-muted mb-1.5">Имя</label>
+            <input id="doc-first" type="text" maxlength="50" required class="w-full h-[40px] px-3 rounded-[8px] border border-line text-[14px] focus:border-ink focus:outline-none" />
+          </div>
+          <div>
+            <label for="doc-last" class="block text-[12px] text-muted mb-1.5">Фамилия</label>
+            <input id="doc-last" type="text" maxlength="50" required class="w-full h-[40px] px-3 rounded-[8px] border border-line text-[14px] focus:border-ink focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label for="doc-specialty" class="block text-[12px] text-muted mb-1.5">Специализация</label>
+          <input id="doc-specialty" type="text" maxlength="100" required placeholder="Стоматолог-терапевт" class="w-full h-[40px] px-3 rounded-[8px] border border-line text-[14px] focus:border-ink focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="doc-experience" class="block text-[12px] text-muted mb-1.5">Стаж, лет</label>
+          <input id="doc-experience" type="number" min="0" max="70" value="0" required class="w-full h-[40px] px-3 rounded-[8px] border border-line text-[14px] tabular-nums focus:border-ink focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="doc-note" class="block text-[12px] text-muted mb-1.5">Краткое описание · необязательно</label>
+          <textarea id="doc-note" rows="3" maxlength="240" class="w-full p-3 rounded-[8px] border border-line text-[14px] focus:border-ink focus:outline-none resize-none"></textarea>
+        </div>
+
+        <p id="doc-form-error" role="alert" class="text-[12px] text-[#813B30] hidden"></p>
+
+        <p class="text-[11px] text-muted pt-1 border-t border-line">
+          Профиль появится на сайте с минималистичным портретом-заглушкой.
+        </p>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="dialog-cancel-btn" type="button" class="h-[40px] px-4 rounded-[8px] border border-line text-[13px] font-medium text-ink hover:bg-paper transition-colors">
+            Отмена
+          </button>
+          <button type="submit" class="h-[40px] px-4 rounded-[8px] bg-ink hover:bg-ink/90 text-white text-[13px] font-medium transition-colors">
+            Добавить врача
+          </button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- APPLICATION LOGIC                                                      -->
+  <!-- ====================================================================== -->
+  <script>
+    'use strict';
+
+    // ========================================================================
+    // 1. CONSTANTS, IMAGE FALLBACK & CROSS-TAB SYNC
+    // ========================================================================
+    const STORAGE_KEY = 'berega_clinic_v4';
+    const ADMIN_SESSION_KEY = 'berega_admin_user';
+    const COOKIE_CONSENT_KEY = 'berega_cookie_consent';
+    const channel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('berega-content') : null;
+
+    // Умный обработчик ошибок изображений: пробует NFD/NFC, .jpg/.png, ё/е и затем аккуратно скрывает/показывает заглушку
+    window.handleImgError = function (img, kind) {
+      try {
+        const step = Number(img.dataset.errStep || '0');
+        const orig = img.dataset.origSrc || img.getAttribute('src') || '';
+        if (!img.dataset.origSrc) img.dataset.origSrc = orig;
+
+        const candidates = [];
+        if (orig) {
+          const nfd = orig.normalize ? orig.normalize('NFD') : orig;
+          const nfc = orig.normalize ? orig.normalize('NFC') : orig;
+          if (nfd !== orig) candidates.push(nfd);
+          if (nfc !== orig) candidates.push(nfc);
+          if (orig.endsWith('.png')) candidates.push(orig.slice(0, -4) + '.jpg');
+          if (orig.endsWith('.jpg')) candidates.push(orig.slice(0, -4) + '.png');
+          if (orig.includes('ё')) candidates.push(orig.replace(/ё/g, 'е'));
+          if (orig.startsWith('./public/')) candidates.push(orig.replace('./public/', './'));
+        }
+
+        const unique = [...new Set(candidates)].filter((u) => u && u !== img.getAttribute('src'));
+        if (step < unique.length) {
+          img.dataset.errStep = String(step + 1);
+          img.src = unique[step];
+          return;
+        }
+
+        img.onerror = null;
+        if (kind === 'instrument') {
+          img.style.opacity = '0';
+        } else {
+          img.style.display = 'none';
+          const fallback = img.nextElementSibling;
+          if (fallback && fallback.dataset.serviceFallback) {
+            fallback.classList.remove('hidden');
+            fallback.classList.add('flex');
+          }
+        }
+      } catch (_) {
+        img.onerror = null;
+        img.style.display = 'none';
+      }
+    };
+
+    // ========================================================================
+    // 2. HELPERS
+    // ========================================================================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatPrice(val) {
+      return Number(val || 0).toLocaleString('ru-RU');
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function yearsWord(n) {
+      const num = Math.abs(Number(n) || 0);
+      const mod100 = num % 100;
+      const mod10 = num % 10;
+      if (mod100 >= 11 && mod100 <= 14) return 'лет';
+      if (mod10 === 1) return 'год';
+      if (mod10 >= 2 && mod10 <= 4) return 'года';
+      return 'лет';
+    }
+
+    function formatDateRu(iso) {
+      if (!iso) return '—';
+      const parts = String(iso).split('-');
+      if (parts.length === 3) return `${parts[2]}.${parts[1]}.${parts[0]}`;
+      return iso;
+    }
+
+    function formatDateTimeRu(iso) {
+      try {
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return '—';
+        return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+      } catch (_) {
+        return '—';
+      }
+    }
+
+    // ========================================================================
+    // 3. DEFAULT DATA (Реальные услуги, врачи и цены «Берега Здоровья»)
+    // ========================================================================
+    const DEFAULT_CATALOG = [
+      {
+        id: 'diagnostics',
+        name: 'Диагностика',
+        title: 'Диагностика и консультация',
+        services: [
+          {
+            id: 'primary-exam',
+            name: 'Первичный осмотр и план лечения',
+            shortName: 'Первичный осмотр',
+            description: 'Осмотр, диагностика и подробный план лечения (30–60 мин). Бесплатно при проведении процедуры в этот же день.',
+            price: 0,
+            priceLabel: 'Бесплатно*',
+            image: './public/images/services/первичный_осмотр.png',
+          },
+          {
+            id: 'xray',
+            name: 'Рентген и КТ-диагностика',
+            shortName: 'Рентген и КТ',
+            description: 'Точная цифровая диагностика для оценки состояния корней, каналов и костной ткани перед началом лечения.',
+            price: 900,
+            image: './public/images/services/рентгенологические_исследования.png',
+          },
+        ],
+      },
+      {
+        id: 'therapy',
+        name: 'Терапия',
+        title: 'Терапевтическая стоматология',
+        services: [
+          {
+            id: 'caries',
+            name: 'Лечение кариеса зуба',
+            shortName: 'Лечение кариеса',
+            description: 'Бережное удаление поражённых тканей и восстановление анатомии зуба современными композитами.',
+            price: 7500,
+            image: './public/images/services/лечение_кариеса.png',
+          },
+          {
+            id: 'pulpitis',
+            name: 'Лечение пульпита',
+            shortName: 'Лечение пульпита',
+            description: '1-корневой зуб — от 15 000 ₽, 2-корневой — от 18 000 ₽, 3-корневой — от 29 000 ₽.',
+            price: 15000,
+            image: './public/images/services/лечение_пульпита_и_периодонтита.jpg',
+          },
+          {
+            id: 'periodontitis',
+            name: 'Лечение периодонтита',
+            shortName: 'Периодонтит',
+            description: 'Первичный (ранее не леченный) — от 15 000 ₽, вторичный (перелечивание каналов) — от 18 000 ₽.',
+            price: 15000,
+            image: './public/images/services/зубосохраняющие_операции.png',
+          },
+        ],
+      },
+      {
+        id: 'hygiene',
+        name: 'Гигиена',
+        title: 'Профессиональная гигиена полости рта',
+        services: [
+          {
+            id: 'hygiene-standard',
+            name: 'Профессиональная гигиена «Стандарт»',
+            shortName: 'Гигиена «Стандарт»',
+            description: 'Базовая ультразвуковая чистка, бережное снятие налёта и полировка эмали для чистоты и свежести улыбки.',
+            price: 4700,
+            image: './public/images/services/профессиональная_чистка_зубов.png',
+          },
+          {
+            id: 'hygiene-optima',
+            name: 'Профессиональная гигиена «Оптима»',
+            shortName: 'Гигиена «Оптима»',
+            description: '8-этапная чистка с подогревом воды, прочисткой поддесневых карманов и нанесением индикатора налёта.',
+            price: 5500,
+            image: './public/images/services/эстетическая_реставрация.png',
+          },
+          {
+            id: 'hygiene-max',
+            name: 'Профессиональная гигиена «Максимум»',
+            shortName: 'Гигиена «Максимум»',
+            description: 'Комплексная гигиена, КТ-снимок, двойное нанесение индикатора налёта и углублённая диагностика.',
+            price: 12500,
+            image: './public/images/services/рентгенологические_исследования.png',
+          },
+        ],
+      },
+      {
+        id: 'surgery',
+        name: 'Хирургия',
+        title: 'Хирургическая стоматология',
+        services: [
+          {
+            id: 'extraction-simple',
+            name: 'Удаление постоянного зуба простое',
+            shortName: 'Простое удаление',
+            description: 'Аккуратное и безболезненное удаление постоянного зуба с быстрым и комфортным восстановлением.',
+            price: 4500,
+            image: './public/images/services/удаление_зубов.png',
+          },
+          {
+            id: 'extraction-complex',
+            name: 'Удаление зуба сложное',
+            shortName: 'Сложное удаление',
+            description: 'Атравматичное удаление постоянного зуба с разделением корней и последующим контролем заживления.',
+            price: 6500,
+            image: './public/images/services/удаление_зубов.png',
+          },
+          {
+            id: 'bone-grafting',
+            name: 'Костная пластика',
+            shortName: 'Костная пластика',
+            description: 'Восстановление объёма костной ткани для надёжной и долговечной фиксации зубных имплантатов.',
+            price: 70000,
+            image: './public/images/services/костная_пластика.png',
+          },
+        ],
+      },
+      {
+        id: 'implantation',
+        name: 'Имплантация',
+        title: 'Имплантация зубов',
+        services: [
+          {
+            id: 'implant-dentium',
+            name: 'Имплант Dentium (Южная Корея)',
+            shortName: 'Имплант Dentium',
+            description: 'Надёжная и проверенная имплантационная система с высокой приживаемостью и прогнозируемым результатом.',
+            price: 27000,
+            image: './public/images/services/имплантация.png',
+          },
+          {
+            id: 'implant-medentika',
+            name: 'Имплант Medentika (Германия)',
+            shortName: 'Имплант Medentika',
+            description: 'Немецкая точность изготовления и долговечная фиксация ортопедической конструкции.',
+            price: 37000,
+            image: './public/images/services/имплантация.png',
+          },
+          {
+            id: 'implant-straumann',
+            name: 'Имплант Straumann (Швейцария)',
+            shortName: 'Имплант Straumann',
+            description: 'Премиальные швейцарские импланты с ускоренной остеоинтеграцией и пожизненной гарантией производителя.',
+            price: 55000,
+            image: './public/images/services/имплантация.png',
+          },
+          {
+            id: 'template-3d',
+            name: 'Индивидуальный 3D-шаблон',
+            shortName: '3D-шаблон',
+            description: 'Навигационная имплантация без разреза и швов по точному цифровому 3D-плану.',
+            price: 5000,
+            image: './public/images/services/костная_пластика.png',
+          },
+        ],
+      },
+      {
+        id: 'prosthetics',
+        name: 'Ортопедия и эстетика',
+        title: 'Ортопедия и эстетическая стоматология',
+        services: [
+          {
+            id: 'crown-tooth',
+            name: 'Коронка из оксида циркония на зуб',
+            shortName: 'Коронка на зуб',
+            description: 'Цифровое проектирование и установка прочной безметалловой коронки с естественной эстетикой.',
+            price: 20000,
+            image: './public/images/services/установка_коронок_и_мостовидных_протезов.jpg',
+          },
+          {
+            id: 'crown-implant',
+            name: 'Коронка из оксида циркония на имплант',
+            shortName: 'Коронка на имплант',
+            description: 'Индивидуальная циркониевая коронка на имплант с точным прилеганием и природным оттенком эмали.',
+            price: 31000,
+            image: './public/images/services/имплантация.png',
+          },
+          {
+            id: 'veneers',
+            name: 'Виниры',
+            shortName: 'Виниры',
+            description: 'Тонкие керамические накладки для гармоничной формы и естественного светлого оттенка улыбки.',
+            price: 22000,
+            image: './public/images/services/установка_виниров.png',
+          },
+          {
+            id: 'dentures',
+            name: 'Съёмные зубные протезы',
+            shortName: 'Съёмные протезы',
+            description: 'Акриловый протез — от 25 000 ₽, бюгельный — от 45 000 ₽, нейлоновый — от 57 500 ₽.',
+            price: 25000,
+            image: './public/images/services/установка_съемных_и_условно-съемных_протезов.png',
+          },
+          {
+            id: 'all-on-4',
+            name: 'Протезирование All-on-4 / All-on-6',
+            shortName: 'All-on-4 / All-on-6',
+            description: 'Полное восстановление зубного ряда: акриловый протез от 120 000 ₽ + импланты, из оксида циркония от 310 000 ₽ + импланты.',
+            price: 120000,
+            image: './public/images/services/лечение_заболеваний_десен.png',
+          },
+        ],
+      },
+    ];
+
+    const DEFAULT_DOCTORS = [
+      {
+        id: 'doc-1',
+        firstName: 'Сергей',
+        lastName: 'Черкасов',
+        specialty: 'Главный врач · Хирург-имплантолог',
+        experienceYears: 16,
+        note: 'Имплантация любой сложности, костная пластика и комплексная хирургия',
+      },
+      {
+        id: 'doc-2',
+        firstName: 'Артём',
+        lastName: 'Картавый',
+        specialty: 'Стоматолог-ортопед',
+        experienceYears: 17,
+        note: 'Коронки из оксида циркония, виниры и тотальное протезирование All-on-4 / All-on-6',
+      },
+      {
+        id: 'doc-3',
+        firstName: 'Анастасия',
+        lastName: 'Черкасова',
+        specialty: 'Стоматолог-терапевт',
+        experienceYears: 14,
+        note: 'Бережное лечение кариеса, пульпита, периодонтита и эстетическая реставрация',
+      },
+    ];
+
+    const DEFAULT_FAQ = [
+      {
+        q: 'Что будет на первом приёме?',
+        a: 'Врач проведёт осмотр, соберёт анамнез, при необходимости выполнит диагностику и составит подробный план лечения с этапами и стоимостью. Приём длится 30–60 минут и проходит бесплатно, если вы начинаете процедуру в этот же день.',
+      },
+      {
+        q: 'Я не знаю, к какому врачу записаться',
+        a: 'Выберите в форме «Нужна консультация» — администратор уточнит вашу задачу по телефону и подберёт подходящего специалиста: терапевта, хирурга-имплантолога или ортопеда.',
+      },
+      {
+        q: 'Можно ли заранее узнать стоимость лечения?',
+        a: 'Ориентировочные цены указаны в каталоге услуг. Точную сумму мы фиксируем в письменном плане лечения до начала любых процедур — без скрытых доплат.',
+      },
+      {
+        q: 'Какие импланты вы устанавливаете?',
+        a: 'Работаем с проверенными системами Dentium (Южная Корея), Medentika (Германия) и Straumann (Швейцария), а также выполняем навигационную имплантацию по индивидуальному 3D-шаблону.',
+      },
+      {
+        q: 'Нужно ли брать с собой старые снимки?',
+        a: 'Если у вас есть свежие КТ или рентген-снимки (до 6 месяцев), возьмите их на приём — это поможет врачу быстрее оценить ситуацию. Если снимков нет, диагностику можно пройти у нас.',
+      },
+      {
+        q: 'Форма сразу бронирует время приёма?',
+        a: 'После отправки заявки администратор свяжется с вами в рабочее время клиники (Пн–Пт 09:00–20:00, Сб 09:00–16:00), чтобы подтвердить удобную дату и время визита.',
+      },
+    ];
+
+    // ========================================================================
+    // 4. STATE MANAGEMENT
+    // ========================================================================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.catalog) && Array.isArray(parsed.doctors)) {
+            return {
+              catalog: parsed.catalog,
+              doctors: parsed.doctors,
+              appointments: Array.isArray(parsed.appointments) ? parsed.appointments : [],
+            };
+          }
+        }
+      } catch (_) {}
+      return {
+        catalog: JSON.parse(JSON.stringify(DEFAULT_CATALOG)),
+        doctors: JSON.parse(JSON.stringify(DEFAULT_DOCTORS)),
+        appointments: [],
+      };
+    }
+
+    let state = loadState();
+    let activeCategoryIdx = 0;
+    let activeServiceIdx = 0;
+    let openFaqIdx = 0;
+    let adminTab = 'appointments';
+    let adminSearch = '';
+    let adminPage = 1;
+    const ADMIN_PAGE_SIZE = 20;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+      if (channel) {
+        try { channel.postMessage({ type: 'sync' }); } catch (_) {}
+      }
+    }
+
+    if (channel) {
+      channel.onmessage = () => {
+        state = loadState();
+        refreshAllViews();
+      };
+    }
+
+    // ========================================================================
+    // 5. HERO SCROLL ANIMATION
+    // ========================================================================
+    function initHeroScroll() {
+      const section = document.getElementById('top');
+      const titleWrap = document.getElementById('hero-title-wrap');
+      const sloganWrap = document.getElementById('hero-slogan-wrap');
+      const hintEl = document.getElementById('hero-scroll-hint');
+      const progressLine = document.getElementById('hero-progress-line');
+      const instruments = [0, 1, 2, 3].map((i) => document.getElementById(`hero-inst-${i}`));
+
+      const vectors = [
+        { x: -120, y: -60, r: -14 },
+        { x: 120, y: -70, r: 16 },
+        { x: -50, y: -120, r: 12 },
+        { x: 110, y: 100, r: 14 },
+      ];
+
+      if (!section || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      let ticking = false;
+      function update() {
+        ticking = false;
+        const rect = section.getBoundingClientRect();
+        const maxScroll = Math.max(1, section.offsetHeight - window.innerHeight);
+        const p = Math.min(1, Math.max(0, -rect.top / maxScroll));
+
+        if (progressLine) progressLine.style.transform = `scaleX(${p})`;
+
+        // Title rises well above the slogan using viewport height units and scales down smoothly
+        if (titleWrap) {
+          const liftVh = p * 23;
+          const sc = 1 - p * 0.34;
+          titleWrap.style.transform = `translateY(calc(-50% - ${liftVh}vh)) scale(${sc})`;
+        }
+
+        // Instruments drift outward and fade
+        instruments.forEach((el, idx) => {
+          if (!el) return;
+          const v = vectors[idx];
+          const op = Math.max(0, 1 - p * 2.1);
+          el.style.opacity = String(op);
+          el.style.transform = `translate(calc(-50% + ${v.x * p}px), calc(-50% + ${v.y * p}px)) rotate(${v.r * p}deg)`;
+        });
+
+        // Slogan fades in after p > 0.32
+        if (sloganWrap) {
+          const sp = Math.min(1, Math.max(0, (p - 0.32) / 0.45));
+          sloganWrap.style.opacity = String(sp);
+          sloganWrap.style.visibility = sp > 0.02 ? 'visible' : 'hidden';
+          sloganWrap.style.transform = `translateY(${(1 - sp) * 32}px)`;
+        }
+
+        if (hintEl) {
+          hintEl.textContent = p > 0.5 ? 'Найдём вашу улыбку' : 'Листайте. Улыбайтесь.';
+        }
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      update();
+    }
+
+    // ========================================================================
+    // 6. SERVICES CATALOG & INTERACTIVE WHEEL
+    // ========================================================================
+    function buildWheelTicks() {
+      const dial = document.getElementById('wheel-ticks-dial');
+      if (!dial || dial.childElementCount > 0) return;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < 72; i++) {
+        const tick = document.createElement('div');
+        const isMajor = i % 6 === 0;
+        tick.className = 'absolute left-1/2 top-0 origin-bottom';
+        tick.style.height = '50%';
+        tick.style.transform = `translateX(-50%) rotate(${i * 5}deg)`;
+        const bar = document.createElement('div');
+        bar.style.width = '1px';
+        bar.style.height = isMajor ? '14px' : '7px';
+        bar.style.backgroundColor = isMajor ? '#9E9E9E' : '#CCCCCC';
+        bar.style.marginTop = '4px';
+        tick.appendChild(bar);
+        frag.appendChild(tick);
+      }
+      dial.appendChild(frag);
+    }
+
+    function renderServiceTabs() {
+      const container = document.getElementById('service-tabs');
+      if (!container) return;
+      container.innerHTML = state.catalog
+        .map((cat, idx) => {
+          const active = idx === activeCategoryIdx;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${active}"
+              data-cat-idx="${idx}"
+              class="shrink-0 px-4 py-2.5 rounded-[4px] text-[12px] font-medium inline-flex items-center gap-2 transition-colors ${
+                active ? 'bg-ink text-paper' : 'bg-transparent text-ink hover:bg-black/5'
+              }"
+            >
+              <span class="text-[10px] tabular-nums ${active ? 'text-paper/60' : 'text-muted'}">${pad2(idx + 1)}</span>
+              <span>${escapeHtml(cat.name)}</span>
+              <span class="text-[10px] tabular-nums ${active ? 'text-brand-light' : 'text-muted'}">${cat.services.length}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('[data-cat-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategoryIdx = Number(btn.dataset.catIdx);
+          activeServiceIdx = 0;
+          renderServices();
+        });
+      });
+    }
+
+    function renderServiceWheel() {
+      const cat = state.catalog[activeCategoryIdx] || state.catalog[0];
+      if (!cat) return;
+      const services = cat.services || [];
+      if (activeServiceIdx >= services.length) activeServiceIdx = 0;
+
+      const dial = document.getElementById('wheel-ticks-dial');
+      if (dial) dial.style.transform = `rotate(${-activeServiceIdx * 18}deg)`;
+
+      const listbox = document.getElementById('wheel-listbox');
+      if (listbox) {
+        listbox.innerHTML = services
+          .map((srv, idx) => {
+            const diff = idx - activeServiceIdx;
+            const active = diff === 0;
+            const yOffset = diff * 72;
+            const rot = diff * 5;
+            const opacity = active ? 1 : Math.abs(diff) === 1 ? 0.48 : Math.abs(diff) === 2 ? 0.2 : 0;
+            const pe = Math.abs(diff) <= 2 ? 'auto' : 'none';
+            return `
+              <button
+                type="button"
+                role="option"
+                aria-selected="${active}"
+                data-srv-idx="${idx}"
+                class="wheel-option-item absolute left-0 top-0 -translate-y-1/2 text-left inline-flex items-center gap-3 pr-4 max-w-full ${
+                  active ? 'text-ink' : 'text-muted hover:text-ink'
+                }"
+                style="transform: translateY(calc(-50% + ${yOffset}px)) rotate(${rot}deg); opacity: ${opacity}; pointer-events: ${pe}; transform-origin: -140px 50%;"
+              >
+                <span class="text-[11px] tabular-nums shrink-0 ${active ? 'text-brand font-medium' : 'text-muted'}">${pad2(idx + 1)}</span>
+                <span class="truncate ${active ? 'text-[22px] tablet:text-[26px] font-medium tracking-[-0.03em]' : 'text-[16px] tablet:text-[18px] font-normal'}">${escapeHtml(srv.shortName || srv.name)}</span>
+                ${
+                  active
+                    ? `<svg class="w-4 h-4 text-brand shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>`
+                    : ''
+                }
+              </button>
+            `;
+          })
+          .join('');
+
+        listbox.querySelectorAll('[data-srv-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeServiceIdx = Number(btn.dataset.srvIdx);
+            renderServiceWheel();
+            renderServiceDetail();
+          });
+        });
+      }
+
+      const counter = document.getElementById('wheel-counter');
+      if (counter) counter.textContent = `${pad2(activeServiceIdx + 1)} / ${pad2(services.length)}`;
+
+      const prevBtn = document.getElementById('wheel-prev');
+      const nextBtn = document.getElementById('wheel-next');
+      if (prevBtn) prevBtn.disabled = activeServiceIdx <= 0;
+      if (nextBtn) nextBtn.disabled = activeServiceIdx >= services.length - 1;
+    }
+
+    function renderServiceDetail() {
+      const cat = state.catalog[activeCategoryIdx] || state.catalog[0];
+      const srv = cat && cat.services[activeServiceIdx];
+      const card = document.getElementById('service-detail-card');
+      if (!card || !srv) return;
+
+      const priceText = srv.price === 0 && srv.priceLabel
+        ? escapeHtml(srv.priceLabel)
+        : `от ${formatPrice(srv.price)} <span class="text-muted font-normal">₽</span>`;
+
+      card.innerHTML = `
+        <div class="anim-detail-enter flex flex-col flex-1 justify-between">
+          <!-- Visual stage -->
+          <div class="relative flex-1 min-h-[240px] tablet:min-h-[300px] flex items-center justify-center p-6">
+            <span aria-hidden="true" class="absolute top-2 left-2 w-4 h-4 border-t border-l border-line"></span>
+            <span aria-hidden="true" class="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-line"></span>
+            <span class="absolute bottom-2 right-8 text-[10px] text-muted tabular-nums">Берега / ${pad2(activeCategoryIdx + 1)}.${pad2(activeServiceIdx + 1)}</span>
+
+            <div class="anim-service-float w-full max-w-[300px] h-[220px] tablet:h-[260px] flex items-center justify-center">
+              <img
+                src="${escapeHtml(srv.image)}"
+                alt="${escapeHtml(srv.name)}"
+                onerror="handleImgError(this, 'service')"
+                class="max-w-full max-h-full object-contain select-none rounded-[14px]"
+              />
+              <div data-service-fallback="1" class="hidden w-36 h-36 rounded-full bg-brand/10 border border-brand/25 items-center justify-center text-brand">
+                <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22c-1.5 0-2.5-2.5-3-5-.5-2.5-1.5-2.5-2 0-.5 2.5-1.5 5-3 5-2 0-3-4-3-9 0-5 2.5-9 6-9 2 0 3.5 1 5 1s3-1 5-1c3.5 0 6 4 6 9 0 5-1 9-3 9-1.5 0-2.5-2.5-3-5-.5-2.5-1.5-2.5-2 0-.5 2.5-1.5 5-3 5z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info -->
+          <div class="mt-6">
+            <div class="flex items-center justify-between text-[11px] text-muted">
+              <span>${escapeHtml(cat.title)}</span>
+              <span class="tabular-nums">${pad2(activeServiceIdx + 1)} — ${pad2(cat.services.length)}</span>
+            </div>
+
+            <h3 class="mt-3 text-[26px] tablet:text-[32px] font-medium leading-[1.15] tracking-[-0.04em] text-ink">
+              ${escapeHtml(srv.name)}
+            </h3>
+
+            <p class="mt-3 text-[13px] tablet:text-[14px] leading-[1.7] text-muted max-w-[480px]">
+              ${escapeHtml(srv.description)}
+            </p>
+
+            <div class="mt-8 pt-5 border-t border-line flex items-end justify-between gap-4">
+              <div>
+                <div class="text-[28px] tablet:text-[34px] font-medium tracking-[-0.04em] text-ink tabular-nums">
+                  ${priceText}
+                </div>
+              </div>
+              <button
+                type="button"
+                data-book-direction="${escapeHtml(cat.id)}"
+                class="inline-flex items-center gap-2 text-[12px] font-medium text-accent-ink border-b border-accent-ink pb-1 hover:opacity-75 transition-opacity"
+              >
+                <span>Записаться</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const bookBtn = card.querySelector('[data-book-direction]');
+      if (bookBtn) {
+        bookBtn.addEventListener('click', () => {
+          preselectDirectionAndScroll(bookBtn.dataset.bookDirection);
+        });
+      }
+    }
+
+    function renderServices() {
+      renderServiceTabs();
+      renderServiceWheel();
+      renderServiceDetail();
+    }
+
+    function initWheelControls() {
+      buildWheelTicks();
+      const prevBtn = document.getElementById('wheel-prev');
+      const nextBtn = document.getElementById('wheel-next');
+      const region = document.getElementById('wheel-region');
+
+      function step(delta) {
+        const cat = state.catalog[activeCategoryIdx];
+        if (!cat) return;
+        const next = Math.min(cat.services.length - 1, Math.max(0, activeServiceIdx + delta));
+        if (next !== activeServiceIdx) {
+          activeServiceIdx = next;
+          renderServiceWheel();
+          renderServiceDetail();
+        }
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => step(-1));
+      if (nextBtn) nextBtn.addEventListener('click', () => step(1));
+
+      if (region) {
+        let wheelLock = false;
+        region.addEventListener('wheel', (e) => {
+          const cat = state.catalog[activeCategoryIdx];
+          if (!cat || cat.services.length <= 1) return;
+          const dir = e.deltaY > 0 ? 1 : -1;
+          const atEdge = (dir < 0 && activeServiceIdx === 0) || (dir > 0 && activeServiceIdx === cat.services.length - 1);
+          if (atEdge) return;
+          e.preventDefault();
+          if (wheelLock) return;
+          wheelLock = true;
+          step(dir);
+          setTimeout(() => { wheelLock = false; }, 220);
+        }, { passive: false });
+
+        let touchStartY = 0;
+        region.addEventListener('touchstart', (e) => {
+          if (e.touches[0]) touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        region.addEventListener('touchend', (e) => {
+          if (!e.changedTouches[0]) return;
+          const dy = touchStartY - e.changedTouches[0].clientY;
+          if (Math.abs(dy) > 36) step(dy > 0 ? 1 : -1);
+        }, { passive: true });
+
+        region.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+            e.preventDefault();
+            step(1);
+          } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            step(-1);
+          }
+        });
+      }
+    }
+
+    // ========================================================================
+    // 7. DOCTORS & FAQ RENDERING
+    // ========================================================================
+    function renderDoctors() {
+      const grid = document.getElementById('doctors-grid');
+      if (!grid) return;
+      grid.innerHTML = state.doctors
+        .map((doc, idx) => {
+          const initials = ((doc.firstName[0] || '') + (doc.lastName[0] || '')).toUpperCase();
+          return `
+            <article class="flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-[4/4.5] bg-[#E5E8EA] overflow-hidden select-none rounded-[4px]">
+                  <span class="absolute top-3.5 left-4 text-[10px] text-muted tabular-nums">Берега / ${pad2(idx + 1)}</span>
+                  <span aria-hidden="true" class="absolute top-5 right-4 text-[64px] font-medium leading-none tracking-[-0.05em] text-black/[0.05]">${escapeHtml(initials)}</span>
+                  <svg viewBox="0 0 240 270" class="w-full h-full block" aria-hidden="true">
+                    <circle cx="120" cy="96" r="42" fill="#CCD2D6" />
+                    <path d="M40 270 C40 194, 72 156, 120 156 C168 156, 200 194, 200 270 Z" fill="#CCD2D6" />
+                    <path d="M96 158 L120 196 L144 158" fill="none" stroke="#E5E8EA" stroke-width="2" />
+                    <path d="M150 218 H172 M161 207 V229" stroke="#E5E8EA" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  <span class="absolute bottom-3 right-4 text-[10px] text-muted/80">Фото врача</span>
+                </div>
+
+                <div class="mt-4 flex items-center justify-between gap-2 text-[11px] text-muted">
+                  <span class="truncate">${escapeHtml(doc.specialty)}</span>
+                  <span class="shrink-0 tabular-nums">Стаж ${escapeHtml(doc.experienceYears)} ${yearsWord(doc.experienceYears)}</span>
+                </div>
+
+                <h3 class="mt-2.5 text-[24px] tablet:text-[26px] font-medium leading-[1.12] tracking-[-0.04em] text-ink">
+                  ${escapeHtml(doc.firstName)}<br />${escapeHtml(doc.lastName)}
+                </h3>
+
+                ${doc.note ? `<p class="mt-3 text-[12px] leading-[1.6] text-muted">${escapeHtml(doc.note)}</p>` : ''}
+              </div>
+
+              <button
+                type="button"
+                data-book-doctor="${escapeHtml(doc.firstName + ' ' + doc.lastName)}"
+                class="mt-6 pt-3.5 border-t border-line w-full flex items-center justify-between text-[12px] font-medium text-ink hover:text-accent-ink transition-colors"
+              >
+                <span>Записаться</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              </button>
+            </article>
+          `;
+        })
+        .join('');
+
+      grid.querySelectorAll('[data-book-doctor]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          preselectDirectionAndScroll('');
+        });
+      });
+    }
+
+    function renderFaq() {
+      const list = document.getElementById('faq-list');
+      if (!list) return;
+      list.innerHTML = DEFAULT_FAQ.map((item, idx) => {
+        const isOpen = idx === openFaqIdx;
+        return `
+          <div class="py-5">
+            <button
+              type="button"
+              data-faq-idx="${idx}"
+              aria-expanded="${isOpen}"
+              class="w-full grid grid-cols-[32px_1fr_24px] gap-3 items-start text-left group"
+            >
+              <span class="text-[11px] text-muted pt-1 tabular-nums">${pad2(idx + 1)}</span>
+              <span class="text-[15px] tablet:text-[16px] font-medium text-ink group-hover:text-accent-ink transition-colors">${escapeHtml(item.q)}</span>
+              <span class="text-[18px] leading-none text-muted text-right">${isOpen ? '−' : '+'}</span>
+            </button>
+            ${
+              isOpen
+                ? `<div class="mt-3 pl-[44px] pr-8 text-[13px] leading-[1.75] text-muted">${escapeHtml(item.a)}</div>`
+                : ''
+            }
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-faq-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.faqIdx);
+          openFaqIdx = openFaqIdx === idx ? -1 : idx;
+          renderFaq();
+        });
+      });
+    }
+
+    // ========================================================================
+    // 8. APPOINTMENT FORM (14+ CHECK, 152-ФЗ, ФЗ «О РЕКЛАМЕ»)
+    // ========================================================================
+    function populateDirectionSelect() {
+      const sel = document.getElementById('f-direction');
+      if (!sel) return;
+      const current = sel.value;
+      sel.innerHTML = `<option value="">Нужна консультация</option>` + state.catalog
+        .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`)
+        .join('');
+      sel.value = current;
+    }
+
+    function preselectDirectionAndScroll(dirId) {
+      const sel = document.getElementById('f-direction');
+      if (sel && dirId) sel.value = dirId;
+      const section = document.getElementById('appointment');
+      if (section) section.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        const nameInput = document.getElementById('f-name');
+        if (nameInput) nameInput.focus();
+      }, 450);
+    }
+
+    function initAppointmentForm() {
+      populateDirectionSelect();
+      const form = document.getElementById('appointment-form');
+      const birthInput = document.getElementById('f-birth-date');
+      const parentalBox = document.getElementById('parental-consent-box');
+      const parentalCheck = document.getElementById('f-parental-consent');
+      const dateInput = document.getElementById('f-date');
+      const resetBtn = document.getElementById('appointment-reset');
+
+      const todayIso = new Date().toISOString().split('T')[0];
+      if (dateInput) dateInput.min = todayIso;
+      if (birthInput) birthInput.max = todayIso;
+
+      function getAgeFromDate(isoDate) {
+        if (!isoDate) return null;
+        const parts = String(isoDate).split('-').map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) return null;
+        const [y, m, d] = parts;
+        const now = new Date();
+        let age = now.getFullYear() - y;
+        const mDiff = (now.getMonth() + 1) - m;
+        if (mDiff < 0 || (mDiff === 0 && now.getDate() < d)) age--;
+        return age;
+      }
+
+      function isMinorDate(isoDate) {
+        const age = getAgeFromDate(isoDate);
+        return age !== null && age >= 0 && age < 14;
+      }
+
+      function toggleParentalBox() {
+        if (isMinorDate(birthInput.value)) {
+          parentalBox.classList.remove('hidden');
+        } else {
+          parentalBox.classList.add('hidden');
+          if (parentalCheck) parentalCheck.checked = false;
+        }
+      }
+
+      if (birthInput) {
+        birthInput.addEventListener('input', toggleParentalBox);
+        birthInput.addEventListener('change', toggleParentalBox);
+      }
+
+      function setErr(id, msg) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (msg) {
+          el.textContent = msg;
+          el.classList.remove('hidden');
+        } else {
+          el.textContent = '';
+          el.classList.add('hidden');
+        }
+      }
+
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('f-name').value.trim();
+          const phone = document.getElementById('f-phone').value.trim();
+          const birthDate = document.getElementById('f-birth-date').value.trim();
+          const directionId = document.getElementById('f-direction').value;
+          const preferredDate = document.getElementById('f-date').value;
+          const consent = document.getElementById('f-consent').checked;
+          const marketingConsent = document.getElementById('f-marketing-consent').checked;
+          const parentalConsent = parentalCheck ? parentalCheck.checked : false;
+
+          let valid = true;
+
+          if (name.length < 2) {
+            setErr('err-name', 'Укажите, пожалуйста, ваше имя');
+            valid = false;
+          } else {
+            setErr('err-name', '');
+          }
+
+          const digits = phone.replace(/\D/g, '');
+          if (digits.length < 10) {
+            setErr('err-phone', 'Введите корректный номер телефона');
+            valid = false;
+          } else {
+            setErr('err-phone', '');
+          }
+
+          const age = getAgeFromDate(birthDate);
+          if (!birthDate || age === null || age < 0 || birthDate < '1920-01-01') {
+            setErr('err-birth-date', 'Укажите корректную дату рождения');
+            valid = false;
+          } else {
+            setErr('err-birth-date', '');
+          }
+
+          const minor = isMinorDate(birthDate);
+          if (minor && !parentalConsent) {
+            setErr('err-parental-consent', 'Для пациентов младше 14 лет требуется согласие родителя');
+            valid = false;
+          } else {
+            setErr('err-parental-consent', '');
+          }
+
+          if (!consent) {
+            setErr('err-consent', 'Необходимо согласие на обработку персональных данных');
+            valid = false;
+          } else {
+            setErr('err-consent', '');
+          }
+
+          if (!valid) return;
+
+          const dirObj = state.catalog.find((c) => c.id === directionId);
+          const reqId = 'BZ-' + String(Math.floor(1000 + Math.random() * 9000));
+
+          state.appointments.unshift({
+            id: reqId,
+            createdAt: new Date().toISOString(),
+            name,
+            phone,
+            birthDate,
+            parentalConsent: minor ? true : false,
+            directionName: dirObj ? dirObj.title : 'Нужна консультация',
+            preferredDate: preferredDate || '',
+            marketingConsent,
+          });
+          saveState();
+          renderAdminAppointments();
+
+          document.getElementById('success-request-id').textContent = reqId;
+          document.getElementById('appointment-form-wrap').classList.add('hidden');
+          document.getElementById('appointment-success').classList.remove('hidden');
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (form) form.reset();
+          if (parentalBox) parentalBox.classList.add('hidden');
+          document.getElementById('appointment-success').classList.add('hidden');
+          document.getElementById('appointment-form-wrap').classList.remove('hidden');
+        });
+      }
+    }
+
+    // ========================================================================
+    // 9. PRIVACY POLICY, COOKIE BANNER & SAFE ANALYTICS STUB
+    // ========================================================================
+    function initAnalyticsIfConsented() {
+      // Отложенный запуск аналитики только после явного согласия в баннере.
+      // В Вебвизоре запись полей ввода принудительно отключена (maskAllInputs: true).
+      if (localStorage.getItem(COOKIE_CONSENT_KEY) !== 'accepted') return;
+      window.__beregaAnalyticsReady = { webvisorMaskAllInputs: true };
+    }
+
+    function initLegalAndCookies() {
+      const dialog = document.getElementById('privacy-policy-dialog');
+      const banner = document.getElementById('cookie-banner');
+
+      document.querySelectorAll('[data-open-privacy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+        });
+      });
+
+      const closePrivacy = () => { if (dialog && dialog.open) dialog.close(); };
+      const px = document.getElementById('privacy-close-x');
+      const pb = document.getElementById('privacy-close-btn');
+      if (px) px.addEventListener('click', closePrivacy);
+      if (pb) pb.addEventListener('click', closePrivacy);
+
+      const savedConsent = localStorage.getItem(COOKIE_CONSENT_KEY);
+      if (!savedConsent && banner) {
+        banner.classList.remove('hidden');
+      } else if (savedConsent === 'accepted') {
+        initAnalyticsIfConsented();
+      }
+
+      const acceptBtn = document.getElementById('cookie-accept-btn');
+      const rejectBtn = document.getElementById('cookie-reject-btn');
+      const reopenBtn = document.getElementById('open-cookie-settings-btn');
+
+      if (acceptBtn) {
+        acceptBtn.addEventListener('click', () => {
+          localStorage.setItem(COOKIE_CONSENT_KEY, 'accepted');
+          if (banner) banner.classList.add('hidden');
+          initAnalyticsIfConsented();
+        });
+      }
+      if (rejectBtn) {
+        rejectBtn.addEventListener('click', () => {
+          localStorage.setItem(COOKIE_CONSENT_KEY, 'rejected');
+          if (banner) banner.classList.add('hidden');
+        });
+      }
+      if (reopenBtn) {
+        reopenBtn.addEventListener('click', () => {
+          if (banner) banner.classList.remove('hidden');
+        });
+      }
+    }
+
+    // ========================================================================
+    // 10. ADMIN PANEL (#/admin)
+    // ========================================================================
+    function setRouteView() {
+      const isAdmin = window.location.hash.startsWith('#/admin');
+      const pub = document.getElementById('public-app');
+      const adm = document.getElementById('admin-app');
+      if (!pub || !adm) return;
+
+      if (isAdmin) {
+        pub.classList.add('hidden');
+        adm.classList.remove('hidden');
+        renderAdminAuth();
+      } else {
+        adm.classList.add('hidden');
+        pub.classList.remove('hidden');
+      }
+    }
+
+    function renderAdminAuth() {
+      const user = sessionStorage.getItem(ADMIN_SESSION_KEY);
+      const loginView = document.getElementById('admin-login-view');
+      const shellView = document.getElementById('admin-shell-view');
+      const userEl = document.getElementById('admin-current-user');
+
+      if (user) {
+        loginView.classList.add('hidden');
+        shellView.classList.remove('hidden');
+        shellView.classList.add('flex');
+        if (userEl) userEl.textContent = user;
+        switchAdminTab(adminTab);
+      } else {
+        shellView.classList.add('hidden');
+        shellView.classList.remove('flex');
+        loginView.classList.remove('hidden');
+      }
+    }
+
+    function switchAdminTab(tab) {
+      adminTab = tab;
+      const meta = {
+        appointments: ['Заявки', 'Контакты пациентов и пожелания к визиту'],
+        prices: ['Цены', 'Стоимость услуг, которая отображается на сайте'],
+        doctors: ['Врачи', 'Команда клиники на публичной странице'],
+      };
+      const [title, subtitle] = meta[tab] || meta.appointments;
+      document.getElementById('admin-page-title').textContent = title;
+      document.getElementById('admin-page-subtitle').textContent = subtitle;
+
+      ['appointments', 'prices', 'doctors'].forEach((t) => {
+        const pane = document.getElementById(`admin-tab-${t}`);
+        if (pane) pane.classList.toggle('hidden', t !== tab);
+      });
+
+      document.querySelectorAll('.admin-nav-btn').forEach((btn) => {
+        const active = btn.dataset.adminTab === adminTab;
+        btn.classList.toggle('bg-[#E2F3F2]', active);
+        btn.classList.toggle('text-[#0A635F]', active);
+        btn.classList.toggle('text-muted', !active);
+        btn.classList.toggle('hover:bg-paper/60', !active);
+      });
+
+      if (tab === 'appointments') renderAdminAppointments();
+      if (tab === 'prices') renderAdminPrices();
+      if (tab === 'doctors') renderAdminDoctors();
+    }
+
+    function renderAdminAppointments() {
+      const tbody = document.getElementById('admin-appointments-tbody');
+      const totalEl = document.getElementById('admin-appointments-total');
+      const indEl = document.getElementById('admin-page-indicator');
+      const prevBtn = document.getElementById('admin-page-prev');
+      const nextBtn = document.getElementById('admin-page-next');
+      if (!tbody) return;
+
+      const q = adminSearch.trim().toLowerCase();
+      const filtered = state.appointments.filter((a) => {
+        if (!q) return true;
+        return (a.name || '').toLowerCase().includes(q) || (a.phone || '').toLowerCase().includes(q);
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ADMIN_PAGE_SIZE));
+      if (adminPage > totalPages) adminPage = totalPages;
+      const start = (adminPage - 1) * ADMIN_PAGE_SIZE;
+      const slice = filtered.slice(start, start + ADMIN_PAGE_SIZE);
+
+      if (totalEl) totalEl.textContent = `Всего: ${filtered.length}`;
+      if (indEl) indEl.textContent = `${adminPage} / ${totalPages}`;
+      if (prevBtn) prevBtn.disabled = adminPage <= 1;
+      if (nextBtn) nextBtn.disabled = adminPage >= totalPages;
+
+      if (slice.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-12 text-center text-muted text-[13px]">Пока нет заявок</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = slice
+        .map((a) => {
+          const birthDisplay = a.birthDate
+            ? formatDateRu(a.birthDate)
+            : (a.birthYear ? `${a.birthYear} г.р.` : '—');
+          return `
+          <tr class="hover:bg-[#FAFAFA]">
+            <td class="py-3.5 px-4 text-muted tabular-nums whitespace-nowrap">${escapeHtml(formatDateTimeRu(a.createdAt))}</td>
+            <td class="py-3.5 px-4">
+              <div class="font-medium text-ink">${escapeHtml(a.name)}</div>
+              ${a.parentalConsent ? '<div class="text-[11px] text-[#8A6500] font-medium">Согласие родителя (до 14 лет)</div>' : ''}
+            </td>
+            <td class="py-3.5 px-4 text-ink tabular-nums whitespace-nowrap">${escapeHtml(birthDisplay)}</td>
+            <td class="py-3.5 px-4 tabular-nums whitespace-nowrap">${escapeHtml(a.phone)}</td>
+            <td class="py-3.5 px-4 text-ink">${escapeHtml(a.directionName || 'Нужна консультация')}</td>
+            <td class="py-3.5 px-4 text-muted tabular-nums whitespace-nowrap">${escapeHtml(formatDateRu(a.preferredDate))}</td>
+            <td class="py-3.5 px-4 text-[12px] ${a.marketingConsent ? 'text-[#0A635F] font-medium' : 'text-muted'}">${a.marketingConsent ? 'Да' : 'Нет'}</td>
+          </tr>
+        `;
+        })
+        .join('');
+    }
+
+    function renderAdminPrices() {
+      const wrap = document.getElementById('admin-tab-prices');
+      if (!wrap) return;
+
+      wrap.innerHTML = state.catalog
+        .map((cat, cIdx) => `
+          <div class="bg-white border border-line rounded-[8px] overflow-hidden">
+            <div class="px-5 py-3 bg-[#FAFAFA] border-b border-line text-[12px] font-medium text-muted">
+              ${escapeHtml(cat.title)}
+            </div>
+            <div class="divide-y divide-line">
+              ${cat.services
+                .map((srv, sIdx) => `
+                  <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <span class="text-[14px] text-ink">${escapeHtml(srv.name)}</span>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <div class="relative">
+                        <input
+                          type="number"
+                          min="0"
+                          step="100"
+                          value="${Number(srv.price || 0)}"
+                          data-price-input="${cIdx}:${sIdx}"
+                          class="w-[120px] h-[36px] pl-3 pr-7 rounded-[6px] border border-line text-[13px] text-right tabular-nums focus:border-ink focus:outline-none"
+                        />
+                        <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[12px] text-muted pointer-events-none">₽</span>
+                      </div>
+                      <button
+                        type="button"
+                        data-price-save="${cIdx}:${sIdx}"
+                        class="h-[36px] px-3.5 rounded-[6px] bg-paper hover:bg-ink hover:text-white text-[12px] font-medium text-ink transition-colors"
+                      >
+                        Сохранить
+                      </button>
+                    </div>
+                  </div>
+                `)
+                .join('')}
+            </div>
+          </div>
+        `)
+        .join('');
+
+      wrap.querySelectorAll('[data-price-save]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [cIdx, sIdx] = btn.dataset.priceSave.split(':').map(Number);
+          const input = wrap.querySelector(`[data-price-input="${cIdx}:${sIdx}"]`);
+          const val = Math.max(0, Math.round(Number(input.value) || 0));
+          state.catalog[cIdx].services[sIdx].price = val;
+          if (val > 0) delete state.catalog[cIdx].services[sIdx].priceLabel;
+          saveState();
+          renderServices();
+          btn.textContent = 'Сохранено';
+          setTimeout(() => { btn.textContent = 'Сохранить'; }, 1200);
+        });
+      });
+    }
+
+    function renderAdminDoctors() {
+      const list = document.getElementById('admin-doctors-list');
+      const countEl = document.getElementById('admin-doctors-count');
+      if (countEl) countEl.textContent = `На сайте: ${state.doctors.length}`;
+      if (!list) return;
+
+      if (state.doctors.length === 0) {
+        list.innerHTML = `<div class="py-10 text-center text-[13px] text-muted">Список врачей пуст</div>`;
+        return;
+      }
+
+      list.innerHTML = state.doctors
+        .map((doc) => {
+          const initials = ((doc.firstName[0] || '') + (doc.lastName[0] || '')).toUpperCase();
+          return `
+            <div class="p-4 sm:p-5 flex items-start justify-between gap-4">
+              <div class="flex items-start gap-4 min-w-0">
+                <div class="w-11 h-11 rounded-full bg-[#ECEEEF] text-muted text-[13px] font-medium flex items-center justify-center shrink-0">
+                  ${escapeHtml(initials)}
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[14px] font-medium text-ink">${escapeHtml(doc.firstName)} ${escapeHtml(doc.lastName)}</div>
+                  <div class="mt-0.5 text-[12px] text-muted">${escapeHtml(doc.specialty)} · ${escapeHtml(doc.experienceYears)} ${yearsWord(doc.experienceYears)}</div>
+                  ${doc.note ? `<p class="mt-2 text-[12px] text-muted">${escapeHtml(doc.note)}</p>` : ''}
+                </div>
+              </div>
+              <button
+                type="button"
+                data-del-doc="${escapeHtml(doc.id)}"
+                aria-label="Удалить врача"
+                class="w-8 h-8 rounded-[6px] flex items-center justify-center text-muted hover:text-[#813B30] hover:bg-paper transition-colors shrink-0"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+
+      list.querySelectorAll('[data-del-doc]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delDoc;
+          state.doctors = state.doctors.filter((d) => d.id !== id);
+          saveState();
+          renderDoctors();
+          renderAdminDoctors();
+        });
+      });
+    }
+
+    function initAdmin() {
+      const openAdminBtn = document.getElementById('open-admin-btn');
+      if (openAdminBtn) {
+        openAdminBtn.addEventListener('click', () => {
+          window.location.hash = '#/admin';
+        });
+      }
+
+      const goPublic = () => { window.location.hash = '#top'; };
+      const openSiteDesktop = document.getElementById('admin-open-site');
+      const openSiteMobile = document.getElementById('admin-open-site-mobile');
+      const loginLogo = document.getElementById('admin-login-logo');
+      if (openSiteDesktop) openSiteDesktop.addEventListener('click', goPublic);
+      if (openSiteMobile) openSiteMobile.addEventListener('click', goPublic);
+      if (loginLogo) loginLogo.addEventListener('click', (e) => { e.preventDefault(); goPublic(); });
+
+      const logout = () => {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        renderAdminAuth();
+      };
+      const lDesk = document.getElementById('admin-logout-desktop');
+      const lMob = document.getElementById('admin-logout-mobile');
+      if (lDesk) lDesk.addEventListener('click', logout);
+      if (lMob) lMob.addEventListener('click', logout);
+
+      const loginForm = document.getElementById('admin-login-form');
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const u = document.getElementById('admin-username').value.trim();
+          const p = document.getElementById('admin-password').value.trim();
+          const err = document.getElementById('admin-login-error');
+          if (!u || !p) {
+            err.textContent = 'Введите логин и пароль';
+            err.classList.remove('hidden');
+            return;
+          }
+          err.classList.add('hidden');
+          sessionStorage.setItem(ADMIN_SESSION_KEY, u);
+          renderAdminAuth();
+        });
+      }
+
+      document.querySelectorAll('.admin-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab));
+      });
+
+      const searchInput = document.getElementById('admin-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          adminSearch = searchInput.value;
+          adminPage = 1;
+          renderAdminAppointments();
+        });
+      }
+
+      const refreshBtn = document.getElementById('admin-refresh-btn');
+      if (refreshBtn) {
+        refreshBtn.addEventListener('click', () => {
+          state = loadState();
+          renderAdminAppointments();
+        });
+      }
+
+      const prevP = document.getElementById('admin-page-prev');
+      const nextP = document.getElementById('admin-page-next');
+      if (prevP) prevP.addEventListener('click', () => { if (adminPage > 1) { adminPage--; renderAdminAppointments(); } });
+      if (nextP) nextP.addEventListener('click', () => { adminPage++; renderAdminAppointments(); });
+
+      // Add Doctor Dialog
+      const dialog = document.getElementById('add-doctor-dialog');
+      const addBtn = document.getElementById('admin-add-doctor-btn');
+      const closeX = document.getElementById('dialog-close-x');
+      const cancelBtn = document.getElementById('dialog-cancel-btn');
+      const docForm = document.getElementById('add-doctor-form');
+
+      if (addBtn && dialog) {
+        addBtn.addEventListener('click', () => {
+          if (docForm) docForm.reset();
+          const err = document.getElementById('doc-form-error');
+          if (err) err.classList.add('hidden');
+          dialog.showModal();
+        });
+      }
+      const closeDialog = () => { if (dialog && dialog.open) dialog.close(); };
+      if (closeX) closeX.addEventListener('click', closeDialog);
+      if (cancelBtn) cancelBtn.addEventListener('click', closeDialog);
+
+      if (docForm) {
+        docForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const firstName = document.getElementById('doc-first').value.trim();
+          const lastName = document.getElementById('doc-last').value.trim();
+          const specialty = document.getElementById('doc-specialty').value.trim();
+          const experienceYears = Math.max(0, Math.min(70, Number(document.getElementById('doc-experience').value) || 0));
+          const note = document.getElementById('doc-note').value.trim();
+          const err = document.getElementById('doc-form-error');
+
+          if (!firstName || !lastName || !specialty) {
+            err.textContent = 'Заполните имя, фамилию и специализацию';
+            err.classList.remove('hidden');
+            return;
+          }
+
+          state.doctors.push({
+            id: 'doc-' + Date.now(),
+            firstName,
+            lastName,
+            specialty,
+            experienceYears,
+            note,
+          });
+          saveState();
+          renderDoctors();
+          renderAdminDoctors();
+          closeDialog();
+        });
+      }
+
+      window.addEventListener('hashchange', setRouteView);
+      setRouteView();
+    }
+
+    function refreshAllViews() {
+      renderServices();
+      renderDoctors();
+      populateDirectionSelect();
+      renderAdminAppointments();
+      renderAdminPrices();
+      renderAdminDoctors();
+    }
+
+    // ========================================================================
+    // 11. BOOTSTRAP
+    // ========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initHeroScroll();
+      initWheelControls();
+      renderServices();
+      renderDoctors();
+      renderFaq();
+      initAppointmentForm();
+      initLegalAndCookies();
+      initAdmin();
+    });
+  </script>
+</body>
+</html>
